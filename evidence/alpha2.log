@@ -1,0 +1,42 @@
+=== build + quick corpus
+[pngtest] png crate decode: 924 identical, 0 failed (154 images x 6 encoder configs)
+=== pool keep
+[poster] png encoder: gpu (gpu: 60 KiB chunks x 128 threads, runs >= 8; gpu-lz: 8 KiB chunks, prime 0 KiB, chain 8, min match 3)
+s+g+d 3.4 ms [offsets+adler 0.3, alloc 0.1, gather 0.6, dl pinned 2.4], crc+write 19 ms -> 31.19 MB
+s+g+d 2.8 ms [offsets+adler 0.3, alloc 0.1, gather 0.5, dl pinned 2.0], crc+write 15 ms -> 25.61 MB
+s+g+d 2.4 ms [offsets+adler 0.3, alloc 0.1, gather 0.4, dl pinned 1.7], crc+write 13 ms -> 21.81 MB
+s+g+d 2.7 ms [offsets+adler 0.3, alloc 0.1, gather 0.4, dl pinned 1.9], crc+write 14 ms -> 24.17 MB
+=== pool default
+[poster] png encoder: gpu (gpu: 60 KiB chunks x 128 threads, runs >= 8; gpu-lz: 8 KiB chunks, prime 0 KiB, chain 8, min match 3)
+s+g+d 14.5 ms [offsets+adler 11.2, alloc 0.1, gather 0.7, dl pinned 2.4], crc+write 19 ms -> 31.19 MB
+s+g+d 16.2 ms [offsets+adler 13.5, alloc 0.1, gather 0.5, dl pinned 2.0], crc+write 15 ms -> 25.61 MB
+s+g+d 14.1 ms [offsets+adler 11.8, alloc 0.2, gather 0.4, dl pinned 1.7], crc+write 13 ms -> 21.81 MB
+s+g+d 2.7 ms [offsets+adler 0.4, alloc 0.1, gather 0.4, dl pinned 1.9], crc+write 14 ms -> 24.17 MB
+=== pool keep
+[poster] png encoder: gpu (gpu: 60 KiB chunks x 128 threads, runs >= 8; gpu-lz: 8 KiB chunks, prime 0 KiB, chain 8, min match 3)
+s+g+d 3.4 ms [offsets+adler 0.2, alloc 0.1, gather 0.6, dl pinned 2.4], crc+write 19 ms -> 31.19 MB
+s+g+d 2.8 ms [offsets+adler 0.3, alloc 0.1, gather 0.5, dl pinned 2.0], crc+write 17 ms -> 25.61 MB
+s+g+d 2.4 ms [offsets+adler 0.2, alloc 0.1, gather 0.4, dl pinned 1.7], crc+write 13 ms -> 21.81 MB
+s+g+d 2.6 ms [offsets+adler 0.2, alloc 0.1, gather 0.4, dl pinned 1.9], crc+write 14 ms -> 24.17 MB
+=== pool default
+[poster] png encoder: gpu (gpu: 60 KiB chunks x 128 threads, runs >= 8; gpu-lz: 8 KiB chunks, prime 0 KiB, chain 8, min match 3)
+s+g+d 15.4 ms [offsets+adler 12.1, alloc 0.1, gather 0.7, dl pinned 2.4], crc+write 19 ms -> 31.19 MB
+s+g+d 15.8 ms [offsets+adler 13.2, alloc 0.1, gather 0.6, dl pinned 2.0], crc+write 15 ms -> 25.61 MB
+s+g+d 14.5 ms [offsets+adler 12.2, alloc 0.1, gather 0.4, dl pinned 1.7], crc+write 13 ms -> 21.81 MB
+s+g+d 2.6 ms [offsets+adler 0.2, alloc 0.1, gather 0.4, dl pinned 1.9], crc+write 14 ms -> 24.17 MB
+=== RGB Thomas, all encoders in one run (pinned gpu download vs png crate)
+[poster]   crate: download f32 377 ms, dither 578 ms, png crate 5357 ms -> 23.70 MB  (total 6340 ms)
+[poster]   cpu: GPU dither + download u8 142 ms, filter 167 ms, zlib L6 x12 threads 583 ms, write 18 ms -> 23.70 MB  (total 921 ms)
+[poster]   gpu-lz: dither 2.1 ms, filter 15.2 ms, deflate 94.4 ms, sizes+gather+download 3.1 ms [offsets+adler 0.5, alloc 0.1, gather 0.4, dl pinned 2.0], crc+write 16 ms -> 26.31 MB  (total 131 ms)
+[poster]   gpu: dither 2.1 ms, filter 3.3 ms, deflate 30.2 ms, sizes+gather+download 2.4 ms [offsets+adler 0.3, alloc 0.1, gather 0.4, dl pinned 1.7], crc+write 12 ms -> 21.81 MB  (total 51 ms)
+strange_attractors_03_thomas | crate RGB 23.70 MB | cpu 23.70 MB identical | gpu-lz 26.31 MB identical | gpu 21.81 MB identical
+=== RGBA Lorenz + Thomas, cpu zlib vs gpu-lz vs gpu in one run
+[poster]   cpu: GPU dither + download u8 187 ms, filter 215 ms, zlib L6 x12 threads 123 ms, write 12 ms -> 14.49 MB  (total 550 ms)
+[poster]   gpu-lz: dither 3.1 ms, filter 14.7 ms, deflate 84.7 ms, sizes+gather+download 1.8 ms [offsets+adler 0.3, alloc 0.0, gather 0.2, dl pinned 1.2], crc+write 9 ms -> 15.50 MB  (total 114 ms)
+[poster]   gpu: dither 3.1 ms, filter 4.0 ms, deflate 26.2 ms, sizes+gather+download 1.7 ms [offsets+adler 0.2, alloc 0.0, gather 0.3, dl pinned 1.1], crc+write 9 ms -> 14.46 MB  (total 44 ms)
+[poster]   cpu: GPU dither + download u8 186 ms, filter 218 ms, zlib L6 x12 threads 70 ms, write 6 ms -> 5.71 MB  (total 493 ms)
+[poster]   gpu-lz: dither 3.0 ms, filter 14.7 ms, deflate 62.0 ms, sizes+gather+download 1.1 ms [offsets+adler 0.4, alloc 0.0, gather 0.1, dl pinned 0.5], crc+write 3 ms -> 6.42 MB  (total 84 ms)
+[poster]   gpu: dither 3.0 ms, filter 4.1 ms, deflate 18.7 ms, sizes+gather+download 0.9 ms [offsets+adler 0.2, alloc 0.0, gather 0.2, dl pinned 0.4], crc+write 3 ms -> 5.47 MB  (total 30 ms)
+strange_attractors_01_lorenz_transparent | cpu RGBA 14.49 MB | gpu-lz 15.50 MB identical | gpu 14.46 MB identical
+strange_attractors_03_thomas_transparent | cpu RGBA 5.71 MB | gpu-lz 6.42 MB identical | gpu 5.47 MB identical
+=== DONE

@@ -1,0 +1,64 @@
+=== build + quick corpus
+[pngtest] png crate decode: 924 identical, 0 failed (154 images x 6 encoder configs)
+=== pinned
+[poster] png encoder: gpu (gpu: 60 KiB chunks x 128 threads, runs >= 8; gpu-lz: 8 KiB chunks, prime 0 KiB, chain 8, min match 3)
+s+g+d 14.3 ms [offsets+adler  , alloc 11.0, gather 0.1, dl0.719595 2.4], crc+write 18 ms -> 31.19 MB
+s+g+d 15.6 ms [offsets+adler  , alloc 13.0, gather 0.1, dl0.53701 2.0], crc+write 15 ms -> 25.61 MB
+s+g+d 14.2 ms [offsets+adler  , alloc 12.0, gather 0.1, dl0.466939 1.7], crc+write 13 ms -> 21.81 MB
+s+g+d 2.7 ms [offsets+adler  , alloc 0.3, gather 0.1, dl0.43353499999999995 1.9], crc+write 14 ms -> 24.17 MB
+wall 29.141175815
+=== pageable
+[poster] png encoder: gpu (gpu: 60 KiB chunks x 128 threads, runs >= 8; gpu-lz: 8 KiB chunks, prime 0 KiB, chain 8, min match 3)
+s+g+d 53.7 ms [offsets+adler , alloc 11.3, gather 0.1, dl0.735756 41.6], crc+write 19 ms -> 31.19 MB
+s+g+d 56.7 ms [offsets+adler , alloc 0.3, gather 0.1, dl0.46485899999999997 55.9], crc+write 15 ms -> 25.61 MB
+s+g+d 33.4 ms [offsets+adler , alloc 13.0, gather 0.1, dl0.440519 19.8], crc+write 13 ms -> 21.81 MB
+s+g+d 24.6 ms [offsets+adler , alloc 0.2, gather 0.1, dl0.42443800000000004 23.8], crc+write 15 ms -> 24.17 MB
+wall 29.290562095
+=== pinned
+[poster] png encoder: gpu (gpu: 60 KiB chunks x 128 threads, runs >= 8; gpu-lz: 8 KiB chunks, prime 0 KiB, chain 8, min match 3)
+s+g+d 14.3 ms [offsets+adler  , alloc 11.0, gather 0.1, dl0.7259070000000001 2.4], crc+write 19 ms -> 31.19 MB
+s+g+d 16.1 ms [offsets+adler  , alloc 13.4, gather 0.2, dl0.546397 2.0], crc+write 15 ms -> 25.61 MB
+s+g+d 14.2 ms [offsets+adler  , alloc 11.9, gather 0.1, dl0.443228 1.7], crc+write 13 ms -> 21.81 MB
+s+g+d 2.6 ms [offsets+adler  , alloc 0.3, gather 0.1, dl0.41748399999999997 1.9], crc+write 14 ms -> 24.17 MB
+wall 29.613643436
+=== pageable
+[poster] png encoder: gpu (gpu: 60 KiB chunks x 128 threads, runs >= 8; gpu-lz: 8 KiB chunks, prime 0 KiB, chain 8, min match 3)
+s+g+d 55.0 ms [offsets+adler , alloc 11.9, gather 0.1, dl0.755895 42.2], crc+write 19 ms -> 31.19 MB
+s+g+d 58.5 ms [offsets+adler , alloc 0.3, gather 0.1, dl0.472917 57.7], crc+write 15 ms -> 25.61 MB
+s+g+d 33.9 ms [offsets+adler , alloc 11.6, gather 0.1, dl0.428201 21.7], crc+write 13 ms -> 21.81 MB
+s+g+d 25.1 ms [offsets+adler , alloc 0.3, gather 0.1, dl0.42450499999999997 24.3], crc+write 14 ms -> 24.17 MB
+wall 29.765212433
+/content/pdl/strange_attractors_03_thomas.png /content/posters/strange_attractors_03_thomas.png differ: byte 4652351, line 32916
+=== transparent posters
+[poster] 4961x7016 (300 dpi on A2), 8388608 particles x 8 substeps x 128 passes
+[poster] png encoder: gpu (gpu: 60 KiB chunks x 128 threads, runs >= 8; gpu-lz: 8 KiB chunks, prime 0 KiB, chain 8, min match 3)
+[poster] /content/palpha/strange_attractors_01_lorenz_transparent: art 115 ms | grade 626 ms | text 328 outlines 13 ms | png (blocking part) 35 ms
+[poster] /content/palpha/strange_attractors_02_aizawa_transparent: art 11187 ms | grade 10 ms | text 342 outlines 14 ms | png (blocking part) 53 ms
+[poster] /content/palpha/strange_attractors_03_thomas_transparent: art 6225 ms | grade 9 ms | text 303 outlines 13 ms | png (blocking part) 29 ms
+[poster] /content/palpha/strange_attractors_04_halvorsen_transparent: art 10989 ms | grade 9 ms | text 305 outlines 14 ms | png (blocking part) 38 ms
+s+g+d 1.7 ms [offsets+adler  , alloc 0.2, gather 0.0, dl0.320372 1.1], crc+write 9 ms -> 14.46 MB
+s+g+d 26.0 ms [offsets+adler  , alloc 24.4, gather 0.1, dl0.348719 1.2], crc+write 9 ms -> 14.83 MB
+s+g+d 0.9 ms [offsets+adler  , alloc 0.3, gather 0.0, dl0.16792900000000002 0.4], crc+write 3 ms -> 5.47 MB
+s+g+d 13.1 ms [offsets+adler  , alloc 12.0, gather 0.1, dl0.233537 0.8], crc+write 6 ms -> 9.72 MB
+strange_attractors_01_lorenz_transparent.png RGBA (4961, 7016) alpha 0: 89.4%, 255: 0.0%, 14.46 MB
+strange_attractors_02_aizawa_transparent.png RGBA (4961, 7016) alpha 0: 70.1%, 255: 0.1%, 14.83 MB
+strange_attractors_03_thomas_transparent.png RGBA (4961, 7016) alpha 0: 92.1%, 255: 0.0%, 5.47 MB
+strange_attractors_04_halvorsen_transparent.png RGBA (4961, 7016) alpha 0: 78.3%, 255: 0.0%, 9.72 MB
+/content/palpha:
+total 43448
+drwxr-xr-x 2 root root     4096 Dec 18 02:53 .
+drwxr-xr-x 1 root root     4096 Dec 18 02:53 ..
+-rw-r--r-- 1 root root 14457201 Dec 18 02:53 strange_attractors_01_lorenz_transparent.png
+-rw-r--r-- 1 root root 14827764 Dec 18 02:53 strange_attractors_02_aizawa_transparent.png
+-rw-r--r-- 1 root root  5469231 Dec 18 02:53 strange_attractors_03_thomas_transparent.png
+-rw-r--r-- 1 root root  9716794 Dec 18 02:53 strange_attractors_04_halvorsen_transparent.png
+
+/content/palpha_prev:
+total 816
+drwxr-xr-x 2 root root   4096 Dec 18 02:53 .
+drwxr-xr-x 1 root root   4096 Dec 18 02:53 ..
+-rw-r--r-- 1 root root 227966 Dec 18 02:53 strange_attractors_01_lorenz_transparent_preview.jpg
+-rw-r--r-- 1 root root 207052 Dec 18 02:53 strange_attractors_02_aizawa_transparent_preview.jpg
+-rw-r--r-- 1 root root 204914 Dec 18 02:53 strange_attractors_03_thomas_transparent_preview.jpg
+-rw-r--r-- 1 root root 176379 Dec 18 02:53 strange_attractors_04_halvorsen_transparent_preview.jpg
+=== DONE

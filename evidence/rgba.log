@@ -1,0 +1,25 @@
+=== build
+[pngtest] png crate decode: 924 identical, 0 failed (154 images x 6 encoder configs)
+=== corpus on the GPU (RGB + RGBA)
+[pngtest] png crate decode: 1452 identical, 0 failed (242 images x 6 encoder configs)
+verify_corpus: 1452 passed, 0 failed (zlib 1.3, Pillow 13.0.0)
+=== compute-sanitizer (small corpus, PNGTEST_KEEP=1)
+--- memcheck exit 9: ========= ERROR SUMMARY: 36 errors 
+--- racecheck exit 0: [pngtest] png crate decode: 924 identical, 0 failed (154 images x 6 encoder configs) ========= RACECHECK SUMMARY: 0 hazards displayed (0 errors, 0 warnings) 
+--- synccheck exit 0: [pngtest] png crate decode: 924 identical, 0 failed (154 images x 6 encoder configs) ========= ERROR SUMMARY: 0 errors 
+--- initcheck exit 0: [pngtest] png crate decode: 924 identical, 0 failed (154 images x 6 encoder configs) ========= ERROR SUMMARY: 0 errors 
+=== full-res posters, default gpu encoder (stall check)
+[poster] png encoder: gpu (gpu: 60 KiB chunks x 128 threads, runs >= 8; gpu-lz: 8 KiB chunks, prime 0 KiB, chain 8, min match 3)
+[poster]   gpu: dither 2.2 ms, filter 3.2 ms, deflate 30.4 ms, sizes+gather+download 54.9 ms [offsets+adler 11.6, alloc 0.2, gather 0.7, dl 42.5], crc+write 20 ms -> 31.19 MB
+[poster]   gpu: dither 2.2 ms, filter 3.5 ms, deflate 26.4 ms, sizes+gather+download 57.4 ms [offsets+adler 0.3, alloc 0.1, gather 0.5, dl 56.5], crc+write 16 ms -> 25.61 MB
+[poster]   gpu: dither 2.2 ms, filter 3.4 ms, deflate 28.5 ms, sizes+gather+download 33.7 ms [offsets+adler 13.2, alloc 0.1, gather 0.4, dl 20.0], crc+write 13 ms -> 21.81 MB
+[poster]   gpu: dither 2.2 ms, filter 3.5 ms, deflate 27.3 ms, sizes+gather+download 24.3 ms [offsets+adler 0.3, alloc 0.1, gather 0.4, dl 23.6], crc+write 14 ms -> 24.17 MB
+=== wall 30s
+total 100380
+drwxr-xr-x 2 root root     4096 Dec 18 02:25 .
+drwxr-xr-x 1 root root     4096 Dec 18 02:24 ..
+-rw-r--r-- 1 root root 31186748 Dec 18 02:24 strange_attractors_01_lorenz.png
+-rw-r--r-- 1 root root 25609438 Dec 18 02:25 strange_attractors_02_aizawa.png
+-rw-r--r-- 1 root root 21813690 Dec 18 02:25 strange_attractors_03_thomas.png
+-rw-r--r-- 1 root root 24165161 Dec 18 02:25 strange_attractors_04_halvorsen.png
+=== DONE

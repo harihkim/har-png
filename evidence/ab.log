@@ -1,0 +1,32 @@
+[pngtest] png crate decode: 616 identical, 0 failed (154 images x 4 encoder configs)
+=== pad
+[poster] png encoder: gpu (gpu: 60 KiB chunks x 128 threads, runs >= 8; gpu-lz: 8 KiB chunks, prime 0 KiB, chain 8, min match 3)
+s+g+d 54.9 ms [offsets+adler 11.6, alloc 0.1, gather 0.7, dl 42.4], crc+write 20 ms -> 31.19 MB
+s+g+d 57.0 ms [offsets+adler 0.3, alloc 0.1, gather 0.5, dl 56.2], crc+write 15 ms -> 25.61 MB
+s+g+d 34.1 ms [offsets+adler 13.1, alloc 0.1, gather 0.4, dl 20.5], crc+write 14 ms -> 21.81 MB
+s+g+d 24.3 ms [offsets+adler 0.2, alloc 0.1, gather 0.4, dl 23.5], crc+write 15 ms -> 24.17 MB
+=== nopad
+[poster] png encoder: gpu (gpu: 60 KiB chunks x 128 threads, runs >= 8; gpu-lz: 8 KiB chunks, prime 0 KiB, chain 8, min match 3)
+s+g+d 207.4 ms [offsets+adler 165.2, alloc 0.1, gather 0.7, dl 41.3], crc+write 21 ms -> 31.19 MB
+s+g+d 57.7 ms [offsets+adler 0.3, alloc 0.1, gather 0.5, dl 56.8], crc+write 15 ms -> 25.61 MB
+s+g+d 34.3 ms [offsets+adler 13.4, alloc 0.2, gather 0.4, dl 20.3], crc+write 13 ms -> 21.81 MB
+s+g+d 25.6 ms [offsets+adler 0.6, alloc 0.1, gather 0.4, dl 24.5], crc+write 14 ms -> 24.17 MB
+=== pad
+[poster] png encoder: gpu (gpu: 60 KiB chunks x 128 threads, runs >= 8; gpu-lz: 8 KiB chunks, prime 0 KiB, chain 8, min match 3)
+s+g+d 55.4 ms [offsets+adler 11.8, alloc 0.1, gather 0.7, dl 42.7], crc+write 20 ms -> 31.19 MB
+s+g+d 58.3 ms [offsets+adler 0.3, alloc 0.1, gather 0.5, dl 57.5], crc+write 15 ms -> 25.61 MB
+s+g+d 34.3 ms [offsets+adler 13.0, alloc 0.1, gather 0.4, dl 20.7], crc+write 13 ms -> 21.81 MB
+s+g+d 25.0 ms [offsets+adler 0.3, alloc 0.1, gather 0.4, dl 24.2], crc+write 15 ms -> 24.17 MB
+=== nopad
+[poster] png encoder: gpu (gpu: 60 KiB chunks x 128 threads, runs >= 8; gpu-lz: 8 KiB chunks, prime 0 KiB, chain 8, min match 3)
+s+g+d 209.2 ms [offsets+adler 166.7, alloc 0.2, gather 0.7, dl 41.6], crc+write 20 ms -> 31.19 MB
+s+g+d 58.6 ms [offsets+adler 0.3, alloc 0.1, gather 0.5, dl 57.6], crc+write 15 ms -> 25.61 MB
+s+g+d 33.2 ms [offsets+adler 12.7, alloc 0.2, gather 0.4, dl 19.9], crc+write 13 ms -> 21.81 MB
+s+g+d 24.2 ms [offsets+adler 0.5, alloc 0.1, gather 0.4, dl 23.2], crc+write 14 ms -> 24.17 MB
+=== memcheck, default encoder only (RGB + RGBA)
+exit 9: ========= ERROR SUMMARY: 267 errors ========= ERROR SUMMARY: 167 errors were not printed. Use --print-limit option to adjust the number of printed errors 
+--- memcheck exit 9: ========= ERROR SUMMARY: 36 errors 
+--- racecheck exit 0: [pngtest] png crate decode: 924 identical, 0 failed (154 images x 6 encoder configs) ========= RACECHECK SUMMARY: 0 hazards displayed (0 errors, 0 warnings) 
+--- synccheck exit 0: [pngtest] png crate decode: 924 identical, 0 failed (154 images x 6 encoder configs) ========= ERROR SUMMARY: 0 errors 
+--- initcheck exit 0: [pngtest] png crate decode: 924 identical, 0 failed (154 images x 6 encoder configs) ========= ERROR SUMMARY: 0 errors 
+=== DONE

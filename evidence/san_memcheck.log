@@ -1,0 +1,734 @@
+========= COMPUTE-SANITIZER
+========= Invalid __global__ write of size 4 bytes
+=========     at png_deflate+0x480
+=========     by thread (0,0,0) in block (0,0,0)
+=========     Access to 0xe08cca000 is potentially made before memory is allocated
+=========     and is inside the nearest allocation at 0xe08cca000 of size 1,638,400 bytes
+=========     Saved host backtrace up to driver entry point at kernel launch time
+=========         Host Frame: cuLaunchKernel [0x39f164] in libcuda.so.1
+=========         Host Frame: _RNCNvMs5_NtCsg6gcUelBlvB_10cuda_async6launchNtB7_17AsyncKernelLaunch6launchs_0B9_ [0xb616f6] in math_gpu
+=========         Host Frame: _RINvMs1_NtCsg6gcUelBlvB_10cuda_async6launchNtB6_16KernelArgStorage15with_param_ptrsINtNtCskADBYZwJmSU_4core6result6ResultuNtNtCsbAVfGkb3etb_9cuda_core5error11DriverErrorENCNvMs5_B6_NtB6_17AsyncKernelLaunch6launchs_0EB8_ [0xb60454] in math_gpu
+=========         Host Frame: _RNvMs5_NtCsg6gcUelBlvB_10cuda_async6launchNtB5_17AsyncKernelLaunch6launch [0xb621d3] in math_gpu
+=========         Host Frame: _RNvXs3_NtCsg6gcUelBlvB_10cuda_async13device_futureINtB5_12DeviceFutureuNtNtB7_6launch17AsyncKernelLaunchENtNtNtCskADBYZwJmSU_4core6future6future6Future4pollCsijx5Sap2q7S_8math_gpu [0x3a5fec] in math_gpu
+=========         Host Frame: _RNCNvCsijx5Sap2q7S_8math_gpu11run_pngtest0B3_.llvm.6604491666484025085 [0x332de3] in math_gpu
+=========         Host Frame: _RINvMs1_NtNtNtCscEetn35JxjH_5tokio7runtime9scheduler14current_threadNtB6_7Context5enterINtNtNtCskADBYZwJmSU_4core4task4poll4PollINtNtB1u_6result6ResultuNtNtCshJL4bhSyurA_6cutile5error5ErrorEENCNCINvMs8_B6_NtB6_9CoreGuard8block_onNCNvCsijx5Sap2q7S_8math_gpu11run_pngtest0E00EB3J_ [0x317917] in math_gpu
+=========         Host Frame: _RINvMs2_NtNtCs8ZKwes1zzDd_3std6thread5localINtB6_8LocalKeyNtNtNtCscEetn35JxjH_5tokio7runtime7context7ContextE4withNCINvBW_13set_schedulerTINtNtCsgFX3jaOk65H_5alloc5boxed3BoxNtNtNtBY_9scheduler14current_thread4CoreEINtNtCskADBYZwJmSU_4core6option6OptionINtNtB3v_6result6ResultuNtNtCshJL4bhSyurA_6cutile5error5ErrorEEENCINvMs8_B2N_NtB2N_9CoreGuard5enterNCINvB59_8block_onNCNvCsijx5Sap2q7S_8math_gpu11run_pngtest0E0B3q_E0E0B2b_EB5Z_ [0x3c370c] in math_gpu
+=========         Host Frame: _RINvMs8_NtNtNtCscEetn35JxjH_5tokio7runtime9scheduler14current_threadNtB6_9CoreGuard8block_onNCNvCsijx5Sap2q7S_8math_gpu11run_pngtest0EB1w_ [0x317f30] in math_gpu
+=========         Host Frame: _RINvNtNtNtCscEetn35JxjH_5tokio7runtime7context7runtime13enter_runtimeNCINvMNtNtB6_9scheduler14current_threadNtB1b_13CurrentThread8block_onNCNvCsijx5Sap2q7S_8math_gpu11run_pngtest0E0INtNtCskADBYZwJmSU_4core6result6ResultuNtNtCshJL4bhSyurA_6cutile5error5ErrorEEB2g_ [0x3ab654] in math_gpu
+=========         Host Frame: _RINvMNtNtCscEetn35JxjH_5tokio7runtime7runtimeNtB3_7Runtime8block_onNCNvCsijx5Sap2q7S_8math_gpu11run_pngtest0EB17_ [0x3d343b] in math_gpu
+=========         Host Frame: _RNvCsijx5Sap2q7S_8math_gpu4main [0x39d8db] in math_gpu
+=========         Host Frame: _RINvNtNtCs8ZKwes1zzDd_3std3sys9backtrace28___rust_begin_short_backtraceFEINtNtCskADBYZwJmSU_4core6result6ResultuNtNtCshJL4bhSyurA_6cutile5error5ErrorEB19_ECsijx5Sap2q7S_8math_gpu [0x3c91d5] in math_gpu
+=========         Host Frame: _RNCINvNtCs8ZKwes1zzDd_3std2rt10lang_startINtNtCskADBYZwJmSU_4core6result6ResultuNtNtCshJL4bhSyurA_6cutile5error5ErrorEE0Csijx5Sap2q7S_8math_gpu.llvm.16370493296697994103 [0x3be6f4] in math_gpu
+=========         Host Frame: _RNvNtCs8ZKwes1zzDd_3std2rt19lang_start_internal [0xbc6838] in math_gpu
+=========         Host Frame: main [0x3a12c4] in math_gpu
+========= 
+========= Invalid __global__ write of size 4 bytes
+=========     at png_deflate+0x480
+=========     by thread (1,0,0) in block (0,0,0)
+=========     Access to 0xe08cda000 is potentially made before memory is allocated
+=========     and is inside the nearest allocation at 0xe08cca000 of size 1,638,400 bytes
+=========     Saved host backtrace up to driver entry point at kernel launch time
+=========         Host Frame: cuLaunchKernel [0x39f164] in libcuda.so.1
+=========         Host Frame: _RNCNvMs5_NtCsg6gcUelBlvB_10cuda_async6launchNtB7_17AsyncKernelLaunch6launchs_0B9_ [0xb616f6] in math_gpu
+=========         Host Frame: _RINvMs1_NtCsg6gcUelBlvB_10cuda_async6launchNtB6_16KernelArgStorage15with_param_ptrsINtNtCskADBYZwJmSU_4core6result6ResultuNtNtCsbAVfGkb3etb_9cuda_core5error11DriverErrorENCNvMs5_B6_NtB6_17AsyncKernelLaunch6launchs_0EB8_ [0xb60454] in math_gpu
+=========         Host Frame: _RNvMs5_NtCsg6gcUelBlvB_10cuda_async6launchNtB5_17AsyncKernelLaunch6launch [0xb621d3] in math_gpu
+=========         Host Frame: _RNvXs3_NtCsg6gcUelBlvB_10cuda_async13device_futureINtB5_12DeviceFutureuNtNtB7_6launch17AsyncKernelLaunchENtNtNtCskADBYZwJmSU_4core6future6future6Future4pollCsijx5Sap2q7S_8math_gpu [0x3a5fec] in math_gpu
+=========         Host Frame: _RNCNvCsijx5Sap2q7S_8math_gpu11run_pngtest0B3_.llvm.6604491666484025085 [0x332de3] in math_gpu
+=========         Host Frame: _RINvMs1_NtNtNtCscEetn35JxjH_5tokio7runtime9scheduler14current_threadNtB6_7Context5enterINtNtNtCskADBYZwJmSU_4core4task4poll4PollINtNtB1u_6result6ResultuNtNtCshJL4bhSyurA_6cutile5error5ErrorEENCNCINvMs8_B6_NtB6_9CoreGuard8block_onNCNvCsijx5Sap2q7S_8math_gpu11run_pngtest0E00EB3J_ [0x317917] in math_gpu
+=========         Host Frame: _RINvMs2_NtNtCs8ZKwes1zzDd_3std6thread5localINtB6_8LocalKeyNtNtNtCscEetn35JxjH_5tokio7runtime7context7ContextE4withNCINvBW_13set_schedulerTINtNtCsgFX3jaOk65H_5alloc5boxed3BoxNtNtNtBY_9scheduler14current_thread4CoreEINtNtCskADBYZwJmSU_4core6option6OptionINtNtB3v_6result6ResultuNtNtCshJL4bhSyurA_6cutile5error5ErrorEEENCINvMs8_B2N_NtB2N_9CoreGuard5enterNCINvB59_8block_onNCNvCsijx5Sap2q7S_8math_gpu11run_pngtest0E0B3q_E0E0B2b_EB5Z_ [0x3c370c] in math_gpu
+=========         Host Frame: _RINvMs8_NtNtNtCscEetn35JxjH_5tokio7runtime9scheduler14current_threadNtB6_9CoreGuard8block_onNCNvCsijx5Sap2q7S_8math_gpu11run_pngtest0EB1w_ [0x317f30] in math_gpu
+=========         Host Frame: _RINvNtNtNtCscEetn35JxjH_5tokio7runtime7context7runtime13enter_runtimeNCINvMNtNtB6_9scheduler14current_threadNtB1b_13CurrentThread8block_onNCNvCsijx5Sap2q7S_8math_gpu11run_pngtest0E0INtNtCskADBYZwJmSU_4core6result6ResultuNtNtCshJL4bhSyurA_6cutile5error5ErrorEEB2g_ [0x3ab654] in math_gpu
+=========         Host Frame: _RINvMNtNtCscEetn35JxjH_5tokio7runtime7runtimeNtB3_7Runtime8block_onNCNvCsijx5Sap2q7S_8math_gpu11run_pngtest0EB17_ [0x3d343b] in math_gpu
+=========         Host Frame: _RNvCsijx5Sap2q7S_8math_gpu4main [0x39d8db] in math_gpu
+=========         Host Frame: _RINvNtNtCs8ZKwes1zzDd_3std3sys9backtrace28___rust_begin_short_backtraceFEINtNtCskADBYZwJmSU_4core6result6ResultuNtNtCshJL4bhSyurA_6cutile5error5ErrorEB19_ECsijx5Sap2q7S_8math_gpu [0x3c91d5] in math_gpu
+=========         Host Frame: _RNCINvNtCs8ZKwes1zzDd_3std2rt10lang_startINtNtCskADBYZwJmSU_4core6result6ResultuNtNtCshJL4bhSyurA_6cutile5error5ErrorEE0Csijx5Sap2q7S_8math_gpu.llvm.16370493296697994103 [0x3be6f4] in math_gpu
+=========         Host Frame: _RNvNtCs8ZKwes1zzDd_3std2rt19lang_start_internal [0xbc6838] in math_gpu
+=========         Host Frame: main [0x3a12c4] in math_gpu
+========= 
+========= Invalid __global__ write of size 4 bytes
+=========     at png_deflate+0x480
+=========     by thread (2,0,0) in block (0,0,0)
+=========     Access to 0xe08cea000 is potentially made before memory is allocated
+=========     and is inside the nearest allocation at 0xe08cca000 of size 1,638,400 bytes
+=========     Saved host backtrace up to driver entry point at kernel launch time
+=========         Host Frame: cuLaunchKernel [0x39f164] in libcuda.so.1
+=========         Host Frame: _RNCNvMs5_NtCsg6gcUelBlvB_10cuda_async6launchNtB7_17AsyncKernelLaunch6launchs_0B9_ [0xb616f6] in math_gpu
+=========         Host Frame: _RINvMs1_NtCsg6gcUelBlvB_10cuda_async6launchNtB6_16KernelArgStorage15with_param_ptrsINtNtCskADBYZwJmSU_4core6result6ResultuNtNtCsbAVfGkb3etb_9cuda_core5error11DriverErrorENCNvMs5_B6_NtB6_17AsyncKernelLaunch6launchs_0EB8_ [0xb60454] in math_gpu
+=========         Host Frame: _RNvMs5_NtCsg6gcUelBlvB_10cuda_async6launchNtB5_17AsyncKernelLaunch6launch [0xb621d3] in math_gpu
+=========         Host Frame: _RNvXs3_NtCsg6gcUelBlvB_10cuda_async13device_futureINtB5_12DeviceFutureuNtNtB7_6launch17AsyncKernelLaunchENtNtNtCskADBYZwJmSU_4core6future6future6Future4pollCsijx5Sap2q7S_8math_gpu [0x3a5fec] in math_gpu
+=========         Host Frame: _RNCNvCsijx5Sap2q7S_8math_gpu11run_pngtest0B3_.llvm.6604491666484025085 [0x332de3] in math_gpu
+=========         Host Frame: _RINvMs1_NtNtNtCscEetn35JxjH_5tokio7runtime9scheduler14current_threadNtB6_7Context5enterINtNtNtCskADBYZwJmSU_4core4task4poll4PollINtNtB1u_6result6ResultuNtNtCshJL4bhSyurA_6cutile5error5ErrorEENCNCINvMs8_B6_NtB6_9CoreGuard8block_onNCNvCsijx5Sap2q7S_8math_gpu11run_pngtest0E00EB3J_ [0x317917] in math_gpu
+=========         Host Frame: _RINvMs2_NtNtCs8ZKwes1zzDd_3std6thread5localINtB6_8LocalKeyNtNtNtCscEetn35JxjH_5tokio7runtime7context7ContextE4withNCINvBW_13set_schedulerTINtNtCsgFX3jaOk65H_5alloc5boxed3BoxNtNtNtBY_9scheduler14current_thread4CoreEINtNtCskADBYZwJmSU_4core6option6OptionINtNtB3v_6result6ResultuNtNtCshJL4bhSyurA_6cutile5error5ErrorEEENCINvMs8_B2N_NtB2N_9CoreGuard5enterNCINvB59_8block_onNCNvCsijx5Sap2q7S_8math_gpu11run_pngtest0E0B3q_E0E0B2b_EB5Z_ [0x3c370c] in math_gpu
+=========         Host Frame: _RINvMs8_NtNtNtCscEetn35JxjH_5tokio7runtime9scheduler14current_threadNtB6_9CoreGuard8block_onNCNvCsijx5Sap2q7S_8math_gpu11run_pngtest0EB1w_ [0x317f30] in math_gpu
+=========         Host Frame: _RINvNtNtNtCscEetn35JxjH_5tokio7runtime7context7runtime13enter_runtimeNCINvMNtNtB6_9scheduler14current_threadNtB1b_13CurrentThread8block_onNCNvCsijx5Sap2q7S_8math_gpu11run_pngtest0E0INtNtCskADBYZwJmSU_4core6result6ResultuNtNtCshJL4bhSyurA_6cutile5error5ErrorEEB2g_ [0x3ab654] in math_gpu
+=========         Host Frame: _RINvMNtNtCscEetn35JxjH_5tokio7runtime7runtimeNtB3_7Runtime8block_onNCNvCsijx5Sap2q7S_8math_gpu11run_pngtest0EB17_ [0x3d343b] in math_gpu
+=========         Host Frame: _RNvCsijx5Sap2q7S_8math_gpu4main [0x39d8db] in math_gpu
+=========         Host Frame: _RINvNtNtCs8ZKwes1zzDd_3std3sys9backtrace28___rust_begin_short_backtraceFEINtNtCskADBYZwJmSU_4core6result6ResultuNtNtCshJL4bhSyurA_6cutile5error5ErrorEB19_ECsijx5Sap2q7S_8math_gpu [0x3c91d5] in math_gpu
+=========         Host Frame: _RNCINvNtCs8ZKwes1zzDd_3std2rt10lang_startINtNtCskADBYZwJmSU_4core6result6ResultuNtNtCshJL4bhSyurA_6cutile5error5ErrorEE0Csijx5Sap2q7S_8math_gpu.llvm.16370493296697994103 [0x3be6f4] in math_gpu
+=========         Host Frame: _RNvNtCs8ZKwes1zzDd_3std2rt19lang_start_internal [0xbc6838] in math_gpu
+=========         Host Frame: main [0x3a12c4] in math_gpu
+========= 
+========= Invalid __global__ write of size 4 bytes
+=========     at png_deflate+0x480
+=========     by thread (3,0,0) in block (0,0,0)
+=========     Access to 0xe08cfa000 is potentially made before memory is allocated
+=========     and is inside the nearest allocation at 0xe08cca000 of size 1,638,400 bytes
+=========     Saved host backtrace up to driver entry point at kernel launch time
+=========         Host Frame: cuLaunchKernel [0x39f164] in libcuda.so.1
+=========         Host Frame: _RNCNvMs5_NtCsg6gcUelBlvB_10cuda_async6launchNtB7_17AsyncKernelLaunch6launchs_0B9_ [0xb616f6] in math_gpu
+=========         Host Frame: _RINvMs1_NtCsg6gcUelBlvB_10cuda_async6launchNtB6_16KernelArgStorage15with_param_ptrsINtNtCskADBYZwJmSU_4core6result6ResultuNtNtCsbAVfGkb3etb_9cuda_core5error11DriverErrorENCNvMs5_B6_NtB6_17AsyncKernelLaunch6launchs_0EB8_ [0xb60454] in math_gpu
+=========         Host Frame: _RNvMs5_NtCsg6gcUelBlvB_10cuda_async6launchNtB5_17AsyncKernelLaunch6launch [0xb621d3] in math_gpu
+=========         Host Frame: _RNvXs3_NtCsg6gcUelBlvB_10cuda_async13device_futureINtB5_12DeviceFutureuNtNtB7_6launch17AsyncKernelLaunchENtNtNtCskADBYZwJmSU_4core6future6future6Future4pollCsijx5Sap2q7S_8math_gpu [0x3a5fec] in math_gpu
+=========         Host Frame: _RNCNvCsijx5Sap2q7S_8math_gpu11run_pngtest0B3_.llvm.6604491666484025085 [0x332de3] in math_gpu
+=========         Host Frame: _RINvMs1_NtNtNtCscEetn35JxjH_5tokio7runtime9scheduler14current_threadNtB6_7Context5enterINtNtNtCskADBYZwJmSU_4core4task4poll4PollINtNtB1u_6result6ResultuNtNtCshJL4bhSyurA_6cutile5error5ErrorEENCNCINvMs8_B6_NtB6_9CoreGuard8block_onNCNvCsijx5Sap2q7S_8math_gpu11run_pngtest0E00EB3J_ [0x317917] in math_gpu
+=========         Host Frame: _RINvMs2_NtNtCs8ZKwes1zzDd_3std6thread5localINtB6_8LocalKeyNtNtNtCscEetn35JxjH_5tokio7runtime7context7ContextE4withNCINvBW_13set_schedulerTINtNtCsgFX3jaOk65H_5alloc5boxed3BoxNtNtNtBY_9scheduler14current_thread4CoreEINtNtCskADBYZwJmSU_4core6option6OptionINtNtB3v_6result6ResultuNtNtCshJL4bhSyurA_6cutile5error5ErrorEEENCINvMs8_B2N_NtB2N_9CoreGuard5enterNCINvB59_8block_onNCNvCsijx5Sap2q7S_8math_gpu11run_pngtest0E0B3q_E0E0B2b_EB5Z_ [0x3c370c] in math_gpu
+=========         Host Frame: _RINvMs8_NtNtNtCscEetn35JxjH_5tokio7runtime9scheduler14current_threadNtB6_9CoreGuard8block_onNCNvCsijx5Sap2q7S_8math_gpu11run_pngtest0EB1w_ [0x317f30] in math_gpu
+=========         Host Frame: _RINvNtNtNtCscEetn35JxjH_5tokio7runtime7context7runtime13enter_runtimeNCINvMNtNtB6_9scheduler14current_threadNtB1b_13CurrentThread8block_onNCNvCsijx5Sap2q7S_8math_gpu11run_pngtest0E0INtNtCskADBYZwJmSU_4core6result6ResultuNtNtCshJL4bhSyurA_6cutile5error5ErrorEEB2g_ [0x3ab654] in math_gpu
+=========         Host Frame: _RINvMNtNtCscEetn35JxjH_5tokio7runtime7runtimeNtB3_7Runtime8block_onNCNvCsijx5Sap2q7S_8math_gpu11run_pngtest0EB17_ [0x3d343b] in math_gpu
+=========         Host Frame: _RNvCsijx5Sap2q7S_8math_gpu4main [0x39d8db] in math_gpu
+=========         Host Frame: _RINvNtNtCs8ZKwes1zzDd_3std3sys9backtrace28___rust_begin_short_backtraceFEINtNtCskADBYZwJmSU_4core6result6ResultuNtNtCshJL4bhSyurA_6cutile5error5ErrorEB19_ECsijx5Sap2q7S_8math_gpu [0x3c91d5] in math_gpu
+=========         Host Frame: _RNCINvNtCs8ZKwes1zzDd_3std2rt10lang_startINtNtCskADBYZwJmSU_4core6result6ResultuNtNtCshJL4bhSyurA_6cutile5error5ErrorEE0Csijx5Sap2q7S_8math_gpu.llvm.16370493296697994103 [0x3be6f4] in math_gpu
+=========         Host Frame: _RNvNtCs8ZKwes1zzDd_3std2rt19lang_start_internal [0xbc6838] in math_gpu
+=========         Host Frame: main [0x3a12c4] in math_gpu
+========= 
+========= Invalid __global__ write of size 4 bytes
+=========     at png_deflate+0x480
+=========     by thread (4,0,0) in block (0,0,0)
+=========     Access to 0xe08d0a000 is potentially made before memory is allocated
+=========     and is inside the nearest allocation at 0xe08cca000 of size 1,638,400 bytes
+=========     Saved host backtrace up to driver entry point at kernel launch time
+=========         Host Frame: cuLaunchKernel [0x39f164] in libcuda.so.1
+=========         Host Frame: _RNCNvMs5_NtCsg6gcUelBlvB_10cuda_async6launchNtB7_17AsyncKernelLaunch6launchs_0B9_ [0xb616f6] in math_gpu
+=========         Host Frame: _RINvMs1_NtCsg6gcUelBlvB_10cuda_async6launchNtB6_16KernelArgStorage15with_param_ptrsINtNtCskADBYZwJmSU_4core6result6ResultuNtNtCsbAVfGkb3etb_9cuda_core5error11DriverErrorENCNvMs5_B6_NtB6_17AsyncKernelLaunch6launchs_0EB8_ [0xb60454] in math_gpu
+=========         Host Frame: _RNvMs5_NtCsg6gcUelBlvB_10cuda_async6launchNtB5_17AsyncKernelLaunch6launch [0xb621d3] in math_gpu
+=========         Host Frame: _RNvXs3_NtCsg6gcUelBlvB_10cuda_async13device_futureINtB5_12DeviceFutureuNtNtB7_6launch17AsyncKernelLaunchENtNtNtCskADBYZwJmSU_4core6future6future6Future4pollCsijx5Sap2q7S_8math_gpu [0x3a5fec] in math_gpu
+=========         Host Frame: _RNCNvCsijx5Sap2q7S_8math_gpu11run_pngtest0B3_.llvm.6604491666484025085 [0x332de3] in math_gpu
+=========         Host Frame: _RINvMs1_NtNtNtCscEetn35JxjH_5tokio7runtime9scheduler14current_threadNtB6_7Context5enterINtNtNtCskADBYZwJmSU_4core4task4poll4PollINtNtB1u_6result6ResultuNtNtCshJL4bhSyurA_6cutile5error5ErrorEENCNCINvMs8_B6_NtB6_9CoreGuard8block_onNCNvCsijx5Sap2q7S_8math_gpu11run_pngtest0E00EB3J_ [0x317917] in math_gpu
+=========         Host Frame: _RINvMs2_NtNtCs8ZKwes1zzDd_3std6thread5localINtB6_8LocalKeyNtNtNtCscEetn35JxjH_5tokio7runtime7context7ContextE4withNCINvBW_13set_schedulerTINtNtCsgFX3jaOk65H_5alloc5boxed3BoxNtNtNtBY_9scheduler14current_thread4CoreEINtNtCskADBYZwJmSU_4core6option6OptionINtNtB3v_6result6ResultuNtNtCshJL4bhSyurA_6cutile5error5ErrorEEENCINvMs8_B2N_NtB2N_9CoreGuard5enterNCINvB59_8block_onNCNvCsijx5Sap2q7S_8math_gpu11run_pngtest0E0B3q_E0E0B2b_EB5Z_ [0x3c370c] in math_gpu
+=========         Host Frame: _RINvMs8_NtNtNtCscEetn35JxjH_5tokio7runtime9scheduler14current_threadNtB6_9CoreGuard8block_onNCNvCsijx5Sap2q7S_8math_gpu11run_pngtest0EB1w_ [0x317f30] in math_gpu
+=========         Host Frame: _RINvNtNtNtCscEetn35JxjH_5tokio7runtime7context7runtime13enter_runtimeNCINvMNtNtB6_9scheduler14current_threadNtB1b_13CurrentThread8block_onNCNvCsijx5Sap2q7S_8math_gpu11run_pngtest0E0INtNtCskADBYZwJmSU_4core6result6ResultuNtNtCshJL4bhSyurA_6cutile5error5ErrorEEB2g_ [0x3ab654] in math_gpu
+=========         Host Frame: _RINvMNtNtCscEetn35JxjH_5tokio7runtime7runtimeNtB3_7Runtime8block_onNCNvCsijx5Sap2q7S_8math_gpu11run_pngtest0EB17_ [0x3d343b] in math_gpu
+=========         Host Frame: _RNvCsijx5Sap2q7S_8math_gpu4main [0x39d8db] in math_gpu
+=========         Host Frame: _RINvNtNtCs8ZKwes1zzDd_3std3sys9backtrace28___rust_begin_short_backtraceFEINtNtCskADBYZwJmSU_4core6result6ResultuNtNtCshJL4bhSyurA_6cutile5error5ErrorEB19_ECsijx5Sap2q7S_8math_gpu [0x3c91d5] in math_gpu
+=========         Host Frame: _RNCINvNtCs8ZKwes1zzDd_3std2rt10lang_startINtNtCskADBYZwJmSU_4core6result6ResultuNtNtCshJL4bhSyurA_6cutile5error5ErrorEE0Csijx5Sap2q7S_8math_gpu.llvm.16370493296697994103 [0x3be6f4] in math_gpu
+=========         Host Frame: _RNvNtCs8ZKwes1zzDd_3std2rt19lang_start_internal [0xbc6838] in math_gpu
+=========         Host Frame: main [0x3a12c4] in math_gpu
+========= 
+========= Invalid __global__ write of size 4 bytes
+=========     at png_deflate+0x480
+=========     by thread (5,0,0) in block (0,0,0)
+=========     Access to 0xe08d1a000 is potentially made before memory is allocated
+=========     and is inside the nearest allocation at 0xe08cca000 of size 1,638,400 bytes
+=========     Saved host backtrace up to driver entry point at kernel launch time
+=========         Host Frame: cuLaunchKernel [0x39f164] in libcuda.so.1
+=========         Host Frame: _RNCNvMs5_NtCsg6gcUelBlvB_10cuda_async6launchNtB7_17AsyncKernelLaunch6launchs_0B9_ [0xb616f6] in math_gpu
+=========         Host Frame: _RINvMs1_NtCsg6gcUelBlvB_10cuda_async6launchNtB6_16KernelArgStorage15with_param_ptrsINtNtCskADBYZwJmSU_4core6result6ResultuNtNtCsbAVfGkb3etb_9cuda_core5error11DriverErrorENCNvMs5_B6_NtB6_17AsyncKernelLaunch6launchs_0EB8_ [0xb60454] in math_gpu
+=========         Host Frame: _RNvMs5_NtCsg6gcUelBlvB_10cuda_async6launchNtB5_17AsyncKernelLaunch6launch [0xb621d3] in math_gpu
+=========         Host Frame: _RNvXs3_NtCsg6gcUelBlvB_10cuda_async13device_futureINtB5_12DeviceFutureuNtNtB7_6launch17AsyncKernelLaunchENtNtNtCskADBYZwJmSU_4core6future6future6Future4pollCsijx5Sap2q7S_8math_gpu [0x3a5fec] in math_gpu
+=========         Host Frame: _RNCNvCsijx5Sap2q7S_8math_gpu11run_pngtest0B3_.llvm.6604491666484025085 [0x332de3] in math_gpu
+=========         Host Frame: _RINvMs1_NtNtNtCscEetn35JxjH_5tokio7runtime9scheduler14current_threadNtB6_7Context5enterINtNtNtCskADBYZwJmSU_4core4task4poll4PollINtNtB1u_6result6ResultuNtNtCshJL4bhSyurA_6cutile5error5ErrorEENCNCINvMs8_B6_NtB6_9CoreGuard8block_onNCNvCsijx5Sap2q7S_8math_gpu11run_pngtest0E00EB3J_ [0x317917] in math_gpu
+=========         Host Frame: _RINvMs2_NtNtCs8ZKwes1zzDd_3std6thread5localINtB6_8LocalKeyNtNtNtCscEetn35JxjH_5tokio7runtime7context7ContextE4withNCINvBW_13set_schedulerTINtNtCsgFX3jaOk65H_5alloc5boxed3BoxNtNtNtBY_9scheduler14current_thread4CoreEINtNtCskADBYZwJmSU_4core6option6OptionINtNtB3v_6result6ResultuNtNtCshJL4bhSyurA_6cutile5error5ErrorEEENCINvMs8_B2N_NtB2N_9CoreGuard5enterNCINvB59_8block_onNCNvCsijx5Sap2q7S_8math_gpu11run_pngtest0E0B3q_E0E0B2b_EB5Z_ [0x3c370c] in math_gpu
+=========         Host Frame: _RINvMs8_NtNtNtCscEetn35JxjH_5tokio7runtime9scheduler14current_threadNtB6_9CoreGuard8block_onNCNvCsijx5Sap2q7S_8math_gpu11run_pngtest0EB1w_ [0x317f30] in math_gpu
+=========         Host Frame: _RINvNtNtNtCscEetn35JxjH_5tokio7runtime7context7runtime13enter_runtimeNCINvMNtNtB6_9scheduler14current_threadNtB1b_13CurrentThread8block_onNCNvCsijx5Sap2q7S_8math_gpu11run_pngtest0E0INtNtCskADBYZwJmSU_4core6result6ResultuNtNtCshJL4bhSyurA_6cutile5error5ErrorEEB2g_ [0x3ab654] in math_gpu
+=========         Host Frame: _RINvMNtNtCscEetn35JxjH_5tokio7runtime7runtimeNtB3_7Runtime8block_onNCNvCsijx5Sap2q7S_8math_gpu11run_pngtest0EB17_ [0x3d343b] in math_gpu
+=========         Host Frame: _RNvCsijx5Sap2q7S_8math_gpu4main [0x39d8db] in math_gpu
+=========         Host Frame: _RINvNtNtCs8ZKwes1zzDd_3std3sys9backtrace28___rust_begin_short_backtraceFEINtNtCskADBYZwJmSU_4core6result6ResultuNtNtCshJL4bhSyurA_6cutile5error5ErrorEB19_ECsijx5Sap2q7S_8math_gpu [0x3c91d5] in math_gpu
+=========         Host Frame: _RNCINvNtCs8ZKwes1zzDd_3std2rt10lang_startINtNtCskADBYZwJmSU_4core6result6ResultuNtNtCshJL4bhSyurA_6cutile5error5ErrorEE0Csijx5Sap2q7S_8math_gpu.llvm.16370493296697994103 [0x3be6f4] in math_gpu
+=========         Host Frame: _RNvNtCs8ZKwes1zzDd_3std2rt19lang_start_internal [0xbc6838] in math_gpu
+=========         Host Frame: main [0x3a12c4] in math_gpu
+========= 
+========= Invalid __global__ write of size 4 bytes
+=========     at png_deflate+0x480
+=========     by thread (6,0,0) in block (0,0,0)
+=========     Access to 0xe08d2a000 is potentially made before memory is allocated
+=========     and is inside the nearest allocation at 0xe08cca000 of size 1,638,400 bytes
+=========     Saved host backtrace up to driver entry point at kernel launch time
+=========         Host Frame: cuLaunchKernel [0x39f164] in libcuda.so.1
+=========         Host Frame: _RNCNvMs5_NtCsg6gcUelBlvB_10cuda_async6launchNtB7_17AsyncKernelLaunch6launchs_0B9_ [0xb616f6] in math_gpu
+=========         Host Frame: _RINvMs1_NtCsg6gcUelBlvB_10cuda_async6launchNtB6_16KernelArgStorage15with_param_ptrsINtNtCskADBYZwJmSU_4core6result6ResultuNtNtCsbAVfGkb3etb_9cuda_core5error11DriverErrorENCNvMs5_B6_NtB6_17AsyncKernelLaunch6launchs_0EB8_ [0xb60454] in math_gpu
+=========         Host Frame: _RNvMs5_NtCsg6gcUelBlvB_10cuda_async6launchNtB5_17AsyncKernelLaunch6launch [0xb621d3] in math_gpu
+=========         Host Frame: _RNvXs3_NtCsg6gcUelBlvB_10cuda_async13device_futureINtB5_12DeviceFutureuNtNtB7_6launch17AsyncKernelLaunchENtNtNtCskADBYZwJmSU_4core6future6future6Future4pollCsijx5Sap2q7S_8math_gpu [0x3a5fec] in math_gpu
+=========         Host Frame: _RNCNvCsijx5Sap2q7S_8math_gpu11run_pngtest0B3_.llvm.6604491666484025085 [0x332de3] in math_gpu
+=========         Host Frame: _RINvMs1_NtNtNtCscEetn35JxjH_5tokio7runtime9scheduler14current_threadNtB6_7Context5enterINtNtNtCskADBYZwJmSU_4core4task4poll4PollINtNtB1u_6result6ResultuNtNtCshJL4bhSyurA_6cutile5error5ErrorEENCNCINvMs8_B6_NtB6_9CoreGuard8block_onNCNvCsijx5Sap2q7S_8math_gpu11run_pngtest0E00EB3J_ [0x317917] in math_gpu
+=========         Host Frame: _RINvMs2_NtNtCs8ZKwes1zzDd_3std6thread5localINtB6_8LocalKeyNtNtNtCscEetn35JxjH_5tokio7runtime7context7ContextE4withNCINvBW_13set_schedulerTINtNtCsgFX3jaOk65H_5alloc5boxed3BoxNtNtNtBY_9scheduler14current_thread4CoreEINtNtCskADBYZwJmSU_4core6option6OptionINtNtB3v_6result6ResultuNtNtCshJL4bhSyurA_6cutile5error5ErrorEEENCINvMs8_B2N_NtB2N_9CoreGuard5enterNCINvB59_8block_onNCNvCsijx5Sap2q7S_8math_gpu11run_pngtest0E0B3q_E0E0B2b_EB5Z_ [0x3c370c] in math_gpu
+=========         Host Frame: _RINvMs8_NtNtNtCscEetn35JxjH_5tokio7runtime9scheduler14current_threadNtB6_9CoreGuard8block_onNCNvCsijx5Sap2q7S_8math_gpu11run_pngtest0EB1w_ [0x317f30] in math_gpu
+=========         Host Frame: _RINvNtNtNtCscEetn35JxjH_5tokio7runtime7context7runtime13enter_runtimeNCINvMNtNtB6_9scheduler14current_threadNtB1b_13CurrentThread8block_onNCNvCsijx5Sap2q7S_8math_gpu11run_pngtest0E0INtNtCskADBYZwJmSU_4core6result6ResultuNtNtCshJL4bhSyurA_6cutile5error5ErrorEEB2g_ [0x3ab654] in math_gpu
+=========         Host Frame: _RINvMNtNtCscEetn35JxjH_5tokio7runtime7runtimeNtB3_7Runtime8block_onNCNvCsijx5Sap2q7S_8math_gpu11run_pngtest0EB17_ [0x3d343b] in math_gpu
+=========         Host Frame: _RNvCsijx5Sap2q7S_8math_gpu4main [0x39d8db] in math_gpu
+=========         Host Frame: _RINvNtNtCs8ZKwes1zzDd_3std3sys9backtrace28___rust_begin_short_backtraceFEINtNtCskADBYZwJmSU_4core6result6ResultuNtNtCshJL4bhSyurA_6cutile5error5ErrorEB19_ECsijx5Sap2q7S_8math_gpu [0x3c91d5] in math_gpu
+=========         Host Frame: _RNCINvNtCs8ZKwes1zzDd_3std2rt10lang_startINtNtCskADBYZwJmSU_4core6result6ResultuNtNtCshJL4bhSyurA_6cutile5error5ErrorEE0Csijx5Sap2q7S_8math_gpu.llvm.16370493296697994103 [0x3be6f4] in math_gpu
+=========         Host Frame: _RNvNtCs8ZKwes1zzDd_3std2rt19lang_start_internal [0xbc6838] in math_gpu
+=========         Host Frame: main [0x3a12c4] in math_gpu
+========= 
+========= Invalid __global__ write of size 4 bytes
+=========     at png_deflate+0x480
+=========     by thread (7,0,0) in block (0,0,0)
+=========     Access to 0xe08d3a000 is potentially made before memory is allocated
+=========     and is inside the nearest allocation at 0xe08cca000 of size 1,638,400 bytes
+=========     Saved host backtrace up to driver entry point at kernel launch time
+=========         Host Frame: cuLaunchKernel [0x39f164] in libcuda.so.1
+=========         Host Frame: _RNCNvMs5_NtCsg6gcUelBlvB_10cuda_async6launchNtB7_17AsyncKernelLaunch6launchs_0B9_ [0xb616f6] in math_gpu
+=========         Host Frame: _RINvMs1_NtCsg6gcUelBlvB_10cuda_async6launchNtB6_16KernelArgStorage15with_param_ptrsINtNtCskADBYZwJmSU_4core6result6ResultuNtNtCsbAVfGkb3etb_9cuda_core5error11DriverErrorENCNvMs5_B6_NtB6_17AsyncKernelLaunch6launchs_0EB8_ [0xb60454] in math_gpu
+=========         Host Frame: _RNvMs5_NtCsg6gcUelBlvB_10cuda_async6launchNtB5_17AsyncKernelLaunch6launch [0xb621d3] in math_gpu
+=========         Host Frame: _RNvXs3_NtCsg6gcUelBlvB_10cuda_async13device_futureINtB5_12DeviceFutureuNtNtB7_6launch17AsyncKernelLaunchENtNtNtCskADBYZwJmSU_4core6future6future6Future4pollCsijx5Sap2q7S_8math_gpu [0x3a5fec] in math_gpu
+=========         Host Frame: _RNCNvCsijx5Sap2q7S_8math_gpu11run_pngtest0B3_.llvm.6604491666484025085 [0x332de3] in math_gpu
+=========         Host Frame: _RINvMs1_NtNtNtCscEetn35JxjH_5tokio7runtime9scheduler14current_threadNtB6_7Context5enterINtNtNtCskADBYZwJmSU_4core4task4poll4PollINtNtB1u_6result6ResultuNtNtCshJL4bhSyurA_6cutile5error5ErrorEENCNCINvMs8_B6_NtB6_9CoreGuard8block_onNCNvCsijx5Sap2q7S_8math_gpu11run_pngtest0E00EB3J_ [0x317917] in math_gpu
+=========         Host Frame: _RINvMs2_NtNtCs8ZKwes1zzDd_3std6thread5localINtB6_8LocalKeyNtNtNtCscEetn35JxjH_5tokio7runtime7context7ContextE4withNCINvBW_13set_schedulerTINtNtCsgFX3jaOk65H_5alloc5boxed3BoxNtNtNtBY_9scheduler14current_thread4CoreEINtNtCskADBYZwJmSU_4core6option6OptionINtNtB3v_6result6ResultuNtNtCshJL4bhSyurA_6cutile5error5ErrorEEENCINvMs8_B2N_NtB2N_9CoreGuard5enterNCINvB59_8block_onNCNvCsijx5Sap2q7S_8math_gpu11run_pngtest0E0B3q_E0E0B2b_EB5Z_ [0x3c370c] in math_gpu
+=========         Host Frame: _RINvMs8_NtNtNtCscEetn35JxjH_5tokio7runtime9scheduler14current_threadNtB6_9CoreGuard8block_onNCNvCsijx5Sap2q7S_8math_gpu11run_pngtest0EB1w_ [0x317f30] in math_gpu
+=========         Host Frame: _RINvNtNtNtCscEetn35JxjH_5tokio7runtime7context7runtime13enter_runtimeNCINvMNtNtB6_9scheduler14current_threadNtB1b_13CurrentThread8block_onNCNvCsijx5Sap2q7S_8math_gpu11run_pngtest0E0INtNtCskADBYZwJmSU_4core6result6ResultuNtNtCshJL4bhSyurA_6cutile5error5ErrorEEB2g_ [0x3ab654] in math_gpu
+=========         Host Frame: _RINvMNtNtCscEetn35JxjH_5tokio7runtime7runtimeNtB3_7Runtime8block_onNCNvCsijx5Sap2q7S_8math_gpu11run_pngtest0EB17_ [0x3d343b] in math_gpu
+=========         Host Frame: _RNvCsijx5Sap2q7S_8math_gpu4main [0x39d8db] in math_gpu
+=========         Host Frame: _RINvNtNtCs8ZKwes1zzDd_3std3sys9backtrace28___rust_begin_short_backtraceFEINtNtCskADBYZwJmSU_4core6result6ResultuNtNtCshJL4bhSyurA_6cutile5error5ErrorEB19_ECsijx5Sap2q7S_8math_gpu [0x3c91d5] in math_gpu
+=========         Host Frame: _RNCINvNtCs8ZKwes1zzDd_3std2rt10lang_startINtNtCskADBYZwJmSU_4core6result6ResultuNtNtCshJL4bhSyurA_6cutile5error5ErrorEE0Csijx5Sap2q7S_8math_gpu.llvm.16370493296697994103 [0x3be6f4] in math_gpu
+=========         Host Frame: _RNvNtCs8ZKwes1zzDd_3std2rt19lang_start_internal [0xbc6838] in math_gpu
+=========         Host Frame: main [0x3a12c4] in math_gpu
+========= 
+========= Invalid __global__ write of size 4 bytes
+=========     at png_deflate+0x480
+=========     by thread (8,0,0) in block (0,0,0)
+=========     Access to 0xe08d4a000 is potentially made before memory is allocated
+=========     and is inside the nearest allocation at 0xe08cca000 of size 1,638,400 bytes
+=========     Saved host backtrace up to driver entry point at kernel launch time
+=========         Host Frame: cuLaunchKernel [0x39f164] in libcuda.so.1
+=========         Host Frame: _RNCNvMs5_NtCsg6gcUelBlvB_10cuda_async6launchNtB7_17AsyncKernelLaunch6launchs_0B9_ [0xb616f6] in math_gpu
+=========         Host Frame: _RINvMs1_NtCsg6gcUelBlvB_10cuda_async6launchNtB6_16KernelArgStorage15with_param_ptrsINtNtCskADBYZwJmSU_4core6result6ResultuNtNtCsbAVfGkb3etb_9cuda_core5error11DriverErrorENCNvMs5_B6_NtB6_17AsyncKernelLaunch6launchs_0EB8_ [0xb60454] in math_gpu
+=========         Host Frame: _RNvMs5_NtCsg6gcUelBlvB_10cuda_async6launchNtB5_17AsyncKernelLaunch6launch [0xb621d3] in math_gpu
+=========         Host Frame: _RNvXs3_NtCsg6gcUelBlvB_10cuda_async13device_futureINtB5_12DeviceFutureuNtNtB7_6launch17AsyncKernelLaunchENtNtNtCskADBYZwJmSU_4core6future6future6Future4pollCsijx5Sap2q7S_8math_gpu [0x3a5fec] in math_gpu
+=========         Host Frame: _RNCNvCsijx5Sap2q7S_8math_gpu11run_pngtest0B3_.llvm.6604491666484025085 [0x332de3] in math_gpu
+=========         Host Frame: _RINvMs1_NtNtNtCscEetn35JxjH_5tokio7runtime9scheduler14current_threadNtB6_7Context5enterINtNtNtCskADBYZwJmSU_4core4task4poll4PollINtNtB1u_6result6ResultuNtNtCshJL4bhSyurA_6cutile5error5ErrorEENCNCINvMs8_B6_NtB6_9CoreGuard8block_onNCNvCsijx5Sap2q7S_8math_gpu11run_pngtest0E00EB3J_ [0x317917] in math_gpu
+=========         Host Frame: _RINvMs2_NtNtCs8ZKwes1zzDd_3std6thread5localINtB6_8LocalKeyNtNtNtCscEetn35JxjH_5tokio7runtime7context7ContextE4withNCINvBW_13set_schedulerTINtNtCsgFX3jaOk65H_5alloc5boxed3BoxNtNtNtBY_9scheduler14current_thread4CoreEINtNtCskADBYZwJmSU_4core6option6OptionINtNtB3v_6result6ResultuNtNtCshJL4bhSyurA_6cutile5error5ErrorEEENCINvMs8_B2N_NtB2N_9CoreGuard5enterNCINvB59_8block_onNCNvCsijx5Sap2q7S_8math_gpu11run_pngtest0E0B3q_E0E0B2b_EB5Z_ [0x3c370c] in math_gpu
+=========         Host Frame: _RINvMs8_NtNtNtCscEetn35JxjH_5tokio7runtime9scheduler14current_threadNtB6_9CoreGuard8block_onNCNvCsijx5Sap2q7S_8math_gpu11run_pngtest0EB1w_ [0x317f30] in math_gpu
+=========         Host Frame: _RINvNtNtNtCscEetn35JxjH_5tokio7runtime7context7runtime13enter_runtimeNCINvMNtNtB6_9scheduler14current_threadNtB1b_13CurrentThread8block_onNCNvCsijx5Sap2q7S_8math_gpu11run_pngtest0E0INtNtCskADBYZwJmSU_4core6result6ResultuNtNtCshJL4bhSyurA_6cutile5error5ErrorEEB2g_ [0x3ab654] in math_gpu
+=========         Host Frame: _RINvMNtNtCscEetn35JxjH_5tokio7runtime7runtimeNtB3_7Runtime8block_onNCNvCsijx5Sap2q7S_8math_gpu11run_pngtest0EB17_ [0x3d343b] in math_gpu
+=========         Host Frame: _RNvCsijx5Sap2q7S_8math_gpu4main [0x39d8db] in math_gpu
+=========         Host Frame: _RINvNtNtCs8ZKwes1zzDd_3std3sys9backtrace28___rust_begin_short_backtraceFEINtNtCskADBYZwJmSU_4core6result6ResultuNtNtCshJL4bhSyurA_6cutile5error5ErrorEB19_ECsijx5Sap2q7S_8math_gpu [0x3c91d5] in math_gpu
+=========         Host Frame: _RNCINvNtCs8ZKwes1zzDd_3std2rt10lang_startINtNtCskADBYZwJmSU_4core6result6ResultuNtNtCshJL4bhSyurA_6cutile5error5ErrorEE0Csijx5Sap2q7S_8math_gpu.llvm.16370493296697994103 [0x3be6f4] in math_gpu
+=========         Host Frame: _RNvNtCs8ZKwes1zzDd_3std2rt19lang_start_internal [0xbc6838] in math_gpu
+=========         Host Frame: main [0x3a12c4] in math_gpu
+========= 
+========= Invalid __global__ write of size 4 bytes
+=========     at png_deflate+0x480
+=========     by thread (9,0,0) in block (0,0,0)
+=========     Access to 0xe08d5a000 is potentially made before memory is allocated
+=========     and is inside the nearest allocation at 0xe08cca000 of size 1,638,400 bytes
+=========     Saved host backtrace up to driver entry point at kernel launch time
+=========         Host Frame: cuLaunchKernel [0x39f164] in libcuda.so.1
+=========         Host Frame: _RNCNvMs5_NtCsg6gcUelBlvB_10cuda_async6launchNtB7_17AsyncKernelLaunch6launchs_0B9_ [0xb616f6] in math_gpu
+=========         Host Frame: _RINvMs1_NtCsg6gcUelBlvB_10cuda_async6launchNtB6_16KernelArgStorage15with_param_ptrsINtNtCskADBYZwJmSU_4core6result6ResultuNtNtCsbAVfGkb3etb_9cuda_core5error11DriverErrorENCNvMs5_B6_NtB6_17AsyncKernelLaunch6launchs_0EB8_ [0xb60454] in math_gpu
+=========         Host Frame: _RNvMs5_NtCsg6gcUelBlvB_10cuda_async6launchNtB5_17AsyncKernelLaunch6launch [0xb621d3] in math_gpu
+=========         Host Frame: _RNvXs3_NtCsg6gcUelBlvB_10cuda_async13device_futureINtB5_12DeviceFutureuNtNtB7_6launch17AsyncKernelLaunchENtNtNtCskADBYZwJmSU_4core6future6future6Future4pollCsijx5Sap2q7S_8math_gpu [0x3a5fec] in math_gpu
+=========         Host Frame: _RNCNvCsijx5Sap2q7S_8math_gpu11run_pngtest0B3_.llvm.6604491666484025085 [0x332de3] in math_gpu
+=========         Host Frame: _RINvMs1_NtNtNtCscEetn35JxjH_5tokio7runtime9scheduler14current_threadNtB6_7Context5enterINtNtNtCskADBYZwJmSU_4core4task4poll4PollINtNtB1u_6result6ResultuNtNtCshJL4bhSyurA_6cutile5error5ErrorEENCNCINvMs8_B6_NtB6_9CoreGuard8block_onNCNvCsijx5Sap2q7S_8math_gpu11run_pngtest0E00EB3J_ [0x317917] in math_gpu
+=========         Host Frame: _RINvMs2_NtNtCs8ZKwes1zzDd_3std6thread5localINtB6_8LocalKeyNtNtNtCscEetn35JxjH_5tokio7runtime7context7ContextE4withNCINvBW_13set_schedulerTINtNtCsgFX3jaOk65H_5alloc5boxed3BoxNtNtNtBY_9scheduler14current_thread4CoreEINtNtCskADBYZwJmSU_4core6option6OptionINtNtB3v_6result6ResultuNtNtCshJL4bhSyurA_6cutile5error5ErrorEEENCINvMs8_B2N_NtB2N_9CoreGuard5enterNCINvB59_8block_onNCNvCsijx5Sap2q7S_8math_gpu11run_pngtest0E0B3q_E0E0B2b_EB5Z_ [0x3c370c] in math_gpu
+=========         Host Frame: _RINvMs8_NtNtNtCscEetn35JxjH_5tokio7runtime9scheduler14current_threadNtB6_9CoreGuard8block_onNCNvCsijx5Sap2q7S_8math_gpu11run_pngtest0EB1w_ [0x317f30] in math_gpu
+=========         Host Frame: _RINvNtNtNtCscEetn35JxjH_5tokio7runtime7context7runtime13enter_runtimeNCINvMNtNtB6_9scheduler14current_threadNtB1b_13CurrentThread8block_onNCNvCsijx5Sap2q7S_8math_gpu11run_pngtest0E0INtNtCskADBYZwJmSU_4core6result6ResultuNtNtCshJL4bhSyurA_6cutile5error5ErrorEEB2g_ [0x3ab654] in math_gpu
+=========         Host Frame: _RINvMNtNtCscEetn35JxjH_5tokio7runtime7runtimeNtB3_7Runtime8block_onNCNvCsijx5Sap2q7S_8math_gpu11run_pngtest0EB17_ [0x3d343b] in math_gpu
+=========         Host Frame: _RNvCsijx5Sap2q7S_8math_gpu4main [0x39d8db] in math_gpu
+=========         Host Frame: _RINvNtNtCs8ZKwes1zzDd_3std3sys9backtrace28___rust_begin_short_backtraceFEINtNtCskADBYZwJmSU_4core6result6ResultuNtNtCshJL4bhSyurA_6cutile5error5ErrorEB19_ECsijx5Sap2q7S_8math_gpu [0x3c91d5] in math_gpu
+=========         Host Frame: _RNCINvNtCs8ZKwes1zzDd_3std2rt10lang_startINtNtCskADBYZwJmSU_4core6result6ResultuNtNtCshJL4bhSyurA_6cutile5error5ErrorEE0Csijx5Sap2q7S_8math_gpu.llvm.16370493296697994103 [0x3be6f4] in math_gpu
+=========         Host Frame: _RNvNtCs8ZKwes1zzDd_3std2rt19lang_start_internal [0xbc6838] in math_gpu
+=========         Host Frame: main [0x3a12c4] in math_gpu
+========= 
+========= Invalid __global__ write of size 4 bytes
+=========     at png_deflate+0x480
+=========     by thread (10,0,0) in block (0,0,0)
+=========     Access to 0xe08d6a000 is potentially made before memory is allocated
+=========     and is inside the nearest allocation at 0xe08cca000 of size 1,638,400 bytes
+=========     Saved host backtrace up to driver entry point at kernel launch time
+=========         Host Frame: cuLaunchKernel [0x39f164] in libcuda.so.1
+=========         Host Frame: _RNCNvMs5_NtCsg6gcUelBlvB_10cuda_async6launchNtB7_17AsyncKernelLaunch6launchs_0B9_ [0xb616f6] in math_gpu
+=========         Host Frame: _RINvMs1_NtCsg6gcUelBlvB_10cuda_async6launchNtB6_16KernelArgStorage15with_param_ptrsINtNtCskADBYZwJmSU_4core6result6ResultuNtNtCsbAVfGkb3etb_9cuda_core5error11DriverErrorENCNvMs5_B6_NtB6_17AsyncKernelLaunch6launchs_0EB8_ [0xb60454] in math_gpu
+=========         Host Frame: _RNvMs5_NtCsg6gcUelBlvB_10cuda_async6launchNtB5_17AsyncKernelLaunch6launch [0xb621d3] in math_gpu
+=========         Host Frame: _RNvXs3_NtCsg6gcUelBlvB_10cuda_async13device_futureINtB5_12DeviceFutureuNtNtB7_6launch17AsyncKernelLaunchENtNtNtCskADBYZwJmSU_4core6future6future6Future4pollCsijx5Sap2q7S_8math_gpu [0x3a5fec] in math_gpu
+=========         Host Frame: _RNCNvCsijx5Sap2q7S_8math_gpu11run_pngtest0B3_.llvm.6604491666484025085 [0x332de3] in math_gpu
+=========         Host Frame: _RINvMs1_NtNtNtCscEetn35JxjH_5tokio7runtime9scheduler14current_threadNtB6_7Context5enterINtNtNtCskADBYZwJmSU_4core4task4poll4PollINtNtB1u_6result6ResultuNtNtCshJL4bhSyurA_6cutile5error5ErrorEENCNCINvMs8_B6_NtB6_9CoreGuard8block_onNCNvCsijx5Sap2q7S_8math_gpu11run_pngtest0E00EB3J_ [0x317917] in math_gpu
+=========         Host Frame: _RINvMs2_NtNtCs8ZKwes1zzDd_3std6thread5localINtB6_8LocalKeyNtNtNtCscEetn35JxjH_5tokio7runtime7context7ContextE4withNCINvBW_13set_schedulerTINtNtCsgFX3jaOk65H_5alloc5boxed3BoxNtNtNtBY_9scheduler14current_thread4CoreEINtNtCskADBYZwJmSU_4core6option6OptionINtNtB3v_6result6ResultuNtNtCshJL4bhSyurA_6cutile5error5ErrorEEENCINvMs8_B2N_NtB2N_9CoreGuard5enterNCINvB59_8block_onNCNvCsijx5Sap2q7S_8math_gpu11run_pngtest0E0B3q_E0E0B2b_EB5Z_ [0x3c370c] in math_gpu
+=========         Host Frame: _RINvMs8_NtNtNtCscEetn35JxjH_5tokio7runtime9scheduler14current_threadNtB6_9CoreGuard8block_onNCNvCsijx5Sap2q7S_8math_gpu11run_pngtest0EB1w_ [0x317f30] in math_gpu
+=========         Host Frame: _RINvNtNtNtCscEetn35JxjH_5tokio7runtime7context7runtime13enter_runtimeNCINvMNtNtB6_9scheduler14current_threadNtB1b_13CurrentThread8block_onNCNvCsijx5Sap2q7S_8math_gpu11run_pngtest0E0INtNtCskADBYZwJmSU_4core6result6ResultuNtNtCshJL4bhSyurA_6cutile5error5ErrorEEB2g_ [0x3ab654] in math_gpu
+=========         Host Frame: _RINvMNtNtCscEetn35JxjH_5tokio7runtime7runtimeNtB3_7Runtime8block_onNCNvCsijx5Sap2q7S_8math_gpu11run_pngtest0EB17_ [0x3d343b] in math_gpu
+=========         Host Frame: _RNvCsijx5Sap2q7S_8math_gpu4main [0x39d8db] in math_gpu
+=========         Host Frame: _RINvNtNtCs8ZKwes1zzDd_3std3sys9backtrace28___rust_begin_short_backtraceFEINtNtCskADBYZwJmSU_4core6result6ResultuNtNtCshJL4bhSyurA_6cutile5error5ErrorEB19_ECsijx5Sap2q7S_8math_gpu [0x3c91d5] in math_gpu
+=========         Host Frame: _RNCINvNtCs8ZKwes1zzDd_3std2rt10lang_startINtNtCskADBYZwJmSU_4core6result6ResultuNtNtCshJL4bhSyurA_6cutile5error5ErrorEE0Csijx5Sap2q7S_8math_gpu.llvm.16370493296697994103 [0x3be6f4] in math_gpu
+=========         Host Frame: _RNvNtCs8ZKwes1zzDd_3std2rt19lang_start_internal [0xbc6838] in math_gpu
+=========         Host Frame: main [0x3a12c4] in math_gpu
+========= 
+========= Invalid __global__ write of size 4 bytes
+=========     at png_deflate+0x480
+=========     by thread (11,0,0) in block (0,0,0)
+=========     Access to 0xe08d7a000 is potentially made before memory is allocated
+=========     and is inside the nearest allocation at 0xe08cca000 of size 1,638,400 bytes
+=========     Saved host backtrace up to driver entry point at kernel launch time
+=========         Host Frame: cuLaunchKernel [0x39f164] in libcuda.so.1
+=========         Host Frame: _RNCNvMs5_NtCsg6gcUelBlvB_10cuda_async6launchNtB7_17AsyncKernelLaunch6launchs_0B9_ [0xb616f6] in math_gpu
+=========         Host Frame: _RINvMs1_NtCsg6gcUelBlvB_10cuda_async6launchNtB6_16KernelArgStorage15with_param_ptrsINtNtCskADBYZwJmSU_4core6result6ResultuNtNtCsbAVfGkb3etb_9cuda_core5error11DriverErrorENCNvMs5_B6_NtB6_17AsyncKernelLaunch6launchs_0EB8_ [0xb60454] in math_gpu
+=========         Host Frame: _RNvMs5_NtCsg6gcUelBlvB_10cuda_async6launchNtB5_17AsyncKernelLaunch6launch [0xb621d3] in math_gpu
+=========         Host Frame: _RNvXs3_NtCsg6gcUelBlvB_10cuda_async13device_futureINtB5_12DeviceFutureuNtNtB7_6launch17AsyncKernelLaunchENtNtNtCskADBYZwJmSU_4core6future6future6Future4pollCsijx5Sap2q7S_8math_gpu [0x3a5fec] in math_gpu
+=========         Host Frame: _RNCNvCsijx5Sap2q7S_8math_gpu11run_pngtest0B3_.llvm.6604491666484025085 [0x332de3] in math_gpu
+=========         Host Frame: _RINvMs1_NtNtNtCscEetn35JxjH_5tokio7runtime9scheduler14current_threadNtB6_7Context5enterINtNtNtCskADBYZwJmSU_4core4task4poll4PollINtNtB1u_6result6ResultuNtNtCshJL4bhSyurA_6cutile5error5ErrorEENCNCINvMs8_B6_NtB6_9CoreGuard8block_onNCNvCsijx5Sap2q7S_8math_gpu11run_pngtest0E00EB3J_ [0x317917] in math_gpu
+=========         Host Frame: _RINvMs2_NtNtCs8ZKwes1zzDd_3std6thread5localINtB6_8LocalKeyNtNtNtCscEetn35JxjH_5tokio7runtime7context7ContextE4withNCINvBW_13set_schedulerTINtNtCsgFX3jaOk65H_5alloc5boxed3BoxNtNtNtBY_9scheduler14current_thread4CoreEINtNtCskADBYZwJmSU_4core6option6OptionINtNtB3v_6result6ResultuNtNtCshJL4bhSyurA_6cutile5error5ErrorEEENCINvMs8_B2N_NtB2N_9CoreGuard5enterNCINvB59_8block_onNCNvCsijx5Sap2q7S_8math_gpu11run_pngtest0E0B3q_E0E0B2b_EB5Z_ [0x3c370c] in math_gpu
+=========         Host Frame: _RINvMs8_NtNtNtCscEetn35JxjH_5tokio7runtime9scheduler14current_threadNtB6_9CoreGuard8block_onNCNvCsijx5Sap2q7S_8math_gpu11run_pngtest0EB1w_ [0x317f30] in math_gpu
+=========         Host Frame: _RINvNtNtNtCscEetn35JxjH_5tokio7runtime7context7runtime13enter_runtimeNCINvMNtNtB6_9scheduler14current_threadNtB1b_13CurrentThread8block_onNCNvCsijx5Sap2q7S_8math_gpu11run_pngtest0E0INtNtCskADBYZwJmSU_4core6result6ResultuNtNtCshJL4bhSyurA_6cutile5error5ErrorEEB2g_ [0x3ab654] in math_gpu
+=========         Host Frame: _RINvMNtNtCscEetn35JxjH_5tokio7runtime7runtimeNtB3_7Runtime8block_onNCNvCsijx5Sap2q7S_8math_gpu11run_pngtest0EB17_ [0x3d343b] in math_gpu
+=========         Host Frame: _RNvCsijx5Sap2q7S_8math_gpu4main [0x39d8db] in math_gpu
+=========         Host Frame: _RINvNtNtCs8ZKwes1zzDd_3std3sys9backtrace28___rust_begin_short_backtraceFEINtNtCskADBYZwJmSU_4core6result6ResultuNtNtCshJL4bhSyurA_6cutile5error5ErrorEB19_ECsijx5Sap2q7S_8math_gpu [0x3c91d5] in math_gpu
+=========         Host Frame: _RNCINvNtCs8ZKwes1zzDd_3std2rt10lang_startINtNtCskADBYZwJmSU_4core6result6ResultuNtNtCshJL4bhSyurA_6cutile5error5ErrorEE0Csijx5Sap2q7S_8math_gpu.llvm.16370493296697994103 [0x3be6f4] in math_gpu
+=========         Host Frame: _RNvNtCs8ZKwes1zzDd_3std2rt19lang_start_internal [0xbc6838] in math_gpu
+=========         Host Frame: main [0x3a12c4] in math_gpu
+========= 
+========= Invalid __global__ write of size 4 bytes
+=========     at png_deflate+0x480
+=========     by thread (12,0,0) in block (0,0,0)
+=========     Access to 0xe08d8a000 is potentially made before memory is allocated
+=========     and is inside the nearest allocation at 0xe08cca000 of size 1,638,400 bytes
+=========     Saved host backtrace up to driver entry point at kernel launch time
+=========         Host Frame: cuLaunchKernel [0x39f164] in libcuda.so.1
+=========         Host Frame: _RNCNvMs5_NtCsg6gcUelBlvB_10cuda_async6launchNtB7_17AsyncKernelLaunch6launchs_0B9_ [0xb616f6] in math_gpu
+=========         Host Frame: _RINvMs1_NtCsg6gcUelBlvB_10cuda_async6launchNtB6_16KernelArgStorage15with_param_ptrsINtNtCskADBYZwJmSU_4core6result6ResultuNtNtCsbAVfGkb3etb_9cuda_core5error11DriverErrorENCNvMs5_B6_NtB6_17AsyncKernelLaunch6launchs_0EB8_ [0xb60454] in math_gpu
+=========         Host Frame: _RNvMs5_NtCsg6gcUelBlvB_10cuda_async6launchNtB5_17AsyncKernelLaunch6launch [0xb621d3] in math_gpu
+=========         Host Frame: _RNvXs3_NtCsg6gcUelBlvB_10cuda_async13device_futureINtB5_12DeviceFutureuNtNtB7_6launch17AsyncKernelLaunchENtNtNtCskADBYZwJmSU_4core6future6future6Future4pollCsijx5Sap2q7S_8math_gpu [0x3a5fec] in math_gpu
+=========         Host Frame: _RNCNvCsijx5Sap2q7S_8math_gpu11run_pngtest0B3_.llvm.6604491666484025085 [0x332de3] in math_gpu
+=========         Host Frame: _RINvMs1_NtNtNtCscEetn35JxjH_5tokio7runtime9scheduler14current_threadNtB6_7Context5enterINtNtNtCskADBYZwJmSU_4core4task4poll4PollINtNtB1u_6result6ResultuNtNtCshJL4bhSyurA_6cutile5error5ErrorEENCNCINvMs8_B6_NtB6_9CoreGuard8block_onNCNvCsijx5Sap2q7S_8math_gpu11run_pngtest0E00EB3J_ [0x317917] in math_gpu
+=========         Host Frame: _RINvMs2_NtNtCs8ZKwes1zzDd_3std6thread5localINtB6_8LocalKeyNtNtNtCscEetn35JxjH_5tokio7runtime7context7ContextE4withNCINvBW_13set_schedulerTINtNtCsgFX3jaOk65H_5alloc5boxed3BoxNtNtNtBY_9scheduler14current_thread4CoreEINtNtCskADBYZwJmSU_4core6option6OptionINtNtB3v_6result6ResultuNtNtCshJL4bhSyurA_6cutile5error5ErrorEEENCINvMs8_B2N_NtB2N_9CoreGuard5enterNCINvB59_8block_onNCNvCsijx5Sap2q7S_8math_gpu11run_pngtest0E0B3q_E0E0B2b_EB5Z_ [0x3c370c] in math_gpu
+=========         Host Frame: _RINvMs8_NtNtNtCscEetn35JxjH_5tokio7runtime9scheduler14current_threadNtB6_9CoreGuard8block_onNCNvCsijx5Sap2q7S_8math_gpu11run_pngtest0EB1w_ [0x317f30] in math_gpu
+=========         Host Frame: _RINvNtNtNtCscEetn35JxjH_5tokio7runtime7context7runtime13enter_runtimeNCINvMNtNtB6_9scheduler14current_threadNtB1b_13CurrentThread8block_onNCNvCsijx5Sap2q7S_8math_gpu11run_pngtest0E0INtNtCskADBYZwJmSU_4core6result6ResultuNtNtCshJL4bhSyurA_6cutile5error5ErrorEEB2g_ [0x3ab654] in math_gpu
+=========         Host Frame: _RINvMNtNtCscEetn35JxjH_5tokio7runtime7runtimeNtB3_7Runtime8block_onNCNvCsijx5Sap2q7S_8math_gpu11run_pngtest0EB17_ [0x3d343b] in math_gpu
+=========         Host Frame: _RNvCsijx5Sap2q7S_8math_gpu4main [0x39d8db] in math_gpu
+=========         Host Frame: _RINvNtNtCs8ZKwes1zzDd_3std3sys9backtrace28___rust_begin_short_backtraceFEINtNtCskADBYZwJmSU_4core6result6ResultuNtNtCshJL4bhSyurA_6cutile5error5ErrorEB19_ECsijx5Sap2q7S_8math_gpu [0x3c91d5] in math_gpu
+=========         Host Frame: _RNCINvNtCs8ZKwes1zzDd_3std2rt10lang_startINtNtCskADBYZwJmSU_4core6result6ResultuNtNtCshJL4bhSyurA_6cutile5error5ErrorEE0Csijx5Sap2q7S_8math_gpu.llvm.16370493296697994103 [0x3be6f4] in math_gpu
+=========         Host Frame: _RNvNtCs8ZKwes1zzDd_3std2rt19lang_start_internal [0xbc6838] in math_gpu
+=========         Host Frame: main [0x3a12c4] in math_gpu
+========= 
+========= Invalid __global__ write of size 4 bytes
+=========     at png_deflate+0x480
+=========     by thread (13,0,0) in block (0,0,0)
+=========     Access to 0xe08d9a000 is potentially made before memory is allocated
+=========     and is inside the nearest allocation at 0xe08cca000 of size 1,638,400 bytes
+=========     Saved host backtrace up to driver entry point at kernel launch time
+=========         Host Frame: cuLaunchKernel [0x39f164] in libcuda.so.1
+=========         Host Frame: _RNCNvMs5_NtCsg6gcUelBlvB_10cuda_async6launchNtB7_17AsyncKernelLaunch6launchs_0B9_ [0xb616f6] in math_gpu
+=========         Host Frame: _RINvMs1_NtCsg6gcUelBlvB_10cuda_async6launchNtB6_16KernelArgStorage15with_param_ptrsINtNtCskADBYZwJmSU_4core6result6ResultuNtNtCsbAVfGkb3etb_9cuda_core5error11DriverErrorENCNvMs5_B6_NtB6_17AsyncKernelLaunch6launchs_0EB8_ [0xb60454] in math_gpu
+=========         Host Frame: _RNvMs5_NtCsg6gcUelBlvB_10cuda_async6launchNtB5_17AsyncKernelLaunch6launch [0xb621d3] in math_gpu
+=========         Host Frame: _RNvXs3_NtCsg6gcUelBlvB_10cuda_async13device_futureINtB5_12DeviceFutureuNtNtB7_6launch17AsyncKernelLaunchENtNtNtCskADBYZwJmSU_4core6future6future6Future4pollCsijx5Sap2q7S_8math_gpu [0x3a5fec] in math_gpu
+=========         Host Frame: _RNCNvCsijx5Sap2q7S_8math_gpu11run_pngtest0B3_.llvm.6604491666484025085 [0x332de3] in math_gpu
+=========         Host Frame: _RINvMs1_NtNtNtCscEetn35JxjH_5tokio7runtime9scheduler14current_threadNtB6_7Context5enterINtNtNtCskADBYZwJmSU_4core4task4poll4PollINtNtB1u_6result6ResultuNtNtCshJL4bhSyurA_6cutile5error5ErrorEENCNCINvMs8_B6_NtB6_9CoreGuard8block_onNCNvCsijx5Sap2q7S_8math_gpu11run_pngtest0E00EB3J_ [0x317917] in math_gpu
+=========         Host Frame: _RINvMs2_NtNtCs8ZKwes1zzDd_3std6thread5localINtB6_8LocalKeyNtNtNtCscEetn35JxjH_5tokio7runtime7context7ContextE4withNCINvBW_13set_schedulerTINtNtCsgFX3jaOk65H_5alloc5boxed3BoxNtNtNtBY_9scheduler14current_thread4CoreEINtNtCskADBYZwJmSU_4core6option6OptionINtNtB3v_6result6ResultuNtNtCshJL4bhSyurA_6cutile5error5ErrorEEENCINvMs8_B2N_NtB2N_9CoreGuard5enterNCINvB59_8block_onNCNvCsijx5Sap2q7S_8math_gpu11run_pngtest0E0B3q_E0E0B2b_EB5Z_ [0x3c370c] in math_gpu
+=========         Host Frame: _RINvMs8_NtNtNtCscEetn35JxjH_5tokio7runtime9scheduler14current_threadNtB6_9CoreGuard8block_onNCNvCsijx5Sap2q7S_8math_gpu11run_pngtest0EB1w_ [0x317f30] in math_gpu
+=========         Host Frame: _RINvNtNtNtCscEetn35JxjH_5tokio7runtime7context7runtime13enter_runtimeNCINvMNtNtB6_9scheduler14current_threadNtB1b_13CurrentThread8block_onNCNvCsijx5Sap2q7S_8math_gpu11run_pngtest0E0INtNtCskADBYZwJmSU_4core6result6ResultuNtNtCshJL4bhSyurA_6cutile5error5ErrorEEB2g_ [0x3ab654] in math_gpu
+=========         Host Frame: _RINvMNtNtCscEetn35JxjH_5tokio7runtime7runtimeNtB3_7Runtime8block_onNCNvCsijx5Sap2q7S_8math_gpu11run_pngtest0EB17_ [0x3d343b] in math_gpu
+=========         Host Frame: _RNvCsijx5Sap2q7S_8math_gpu4main [0x39d8db] in math_gpu
+=========         Host Frame: _RINvNtNtCs8ZKwes1zzDd_3std3sys9backtrace28___rust_begin_short_backtraceFEINtNtCskADBYZwJmSU_4core6result6ResultuNtNtCshJL4bhSyurA_6cutile5error5ErrorEB19_ECsijx5Sap2q7S_8math_gpu [0x3c91d5] in math_gpu
+=========         Host Frame: _RNCINvNtCs8ZKwes1zzDd_3std2rt10lang_startINtNtCskADBYZwJmSU_4core6result6ResultuNtNtCshJL4bhSyurA_6cutile5error5ErrorEE0Csijx5Sap2q7S_8math_gpu.llvm.16370493296697994103 [0x3be6f4] in math_gpu
+=========         Host Frame: _RNvNtCs8ZKwes1zzDd_3std2rt19lang_start_internal [0xbc6838] in math_gpu
+=========         Host Frame: main [0x3a12c4] in math_gpu
+========= 
+========= Invalid __global__ write of size 4 bytes
+=========     at png_deflate+0x480
+=========     by thread (14,0,0) in block (0,0,0)
+=========     Access to 0xe08daa000 is potentially made before memory is allocated
+=========     and is inside the nearest allocation at 0xe08cca000 of size 1,638,400 bytes
+=========     Saved host backtrace up to driver entry point at kernel launch time
+=========         Host Frame: cuLaunchKernel [0x39f164] in libcuda.so.1
+=========         Host Frame: _RNCNvMs5_NtCsg6gcUelBlvB_10cuda_async6launchNtB7_17AsyncKernelLaunch6launchs_0B9_ [0xb616f6] in math_gpu
+=========         Host Frame: _RINvMs1_NtCsg6gcUelBlvB_10cuda_async6launchNtB6_16KernelArgStorage15with_param_ptrsINtNtCskADBYZwJmSU_4core6result6ResultuNtNtCsbAVfGkb3etb_9cuda_core5error11DriverErrorENCNvMs5_B6_NtB6_17AsyncKernelLaunch6launchs_0EB8_ [0xb60454] in math_gpu
+=========         Host Frame: _RNvMs5_NtCsg6gcUelBlvB_10cuda_async6launchNtB5_17AsyncKernelLaunch6launch [0xb621d3] in math_gpu
+=========         Host Frame: _RNvXs3_NtCsg6gcUelBlvB_10cuda_async13device_futureINtB5_12DeviceFutureuNtNtB7_6launch17AsyncKernelLaunchENtNtNtCskADBYZwJmSU_4core6future6future6Future4pollCsijx5Sap2q7S_8math_gpu [0x3a5fec] in math_gpu
+=========         Host Frame: _RNCNvCsijx5Sap2q7S_8math_gpu11run_pngtest0B3_.llvm.6604491666484025085 [0x332de3] in math_gpu
+=========         Host Frame: _RINvMs1_NtNtNtCscEetn35JxjH_5tokio7runtime9scheduler14current_threadNtB6_7Context5enterINtNtNtCskADBYZwJmSU_4core4task4poll4PollINtNtB1u_6result6ResultuNtNtCshJL4bhSyurA_6cutile5error5ErrorEENCNCINvMs8_B6_NtB6_9CoreGuard8block_onNCNvCsijx5Sap2q7S_8math_gpu11run_pngtest0E00EB3J_ [0x317917] in math_gpu
+=========         Host Frame: _RINvMs2_NtNtCs8ZKwes1zzDd_3std6thread5localINtB6_8LocalKeyNtNtNtCscEetn35JxjH_5tokio7runtime7context7ContextE4withNCINvBW_13set_schedulerTINtNtCsgFX3jaOk65H_5alloc5boxed3BoxNtNtNtBY_9scheduler14current_thread4CoreEINtNtCskADBYZwJmSU_4core6option6OptionINtNtB3v_6result6ResultuNtNtCshJL4bhSyurA_6cutile5error5ErrorEEENCINvMs8_B2N_NtB2N_9CoreGuard5enterNCINvB59_8block_onNCNvCsijx5Sap2q7S_8math_gpu11run_pngtest0E0B3q_E0E0B2b_EB5Z_ [0x3c370c] in math_gpu
+=========         Host Frame: _RINvMs8_NtNtNtCscEetn35JxjH_5tokio7runtime9scheduler14current_threadNtB6_9CoreGuard8block_onNCNvCsijx5Sap2q7S_8math_gpu11run_pngtest0EB1w_ [0x317f30] in math_gpu
+=========         Host Frame: _RINvNtNtNtCscEetn35JxjH_5tokio7runtime7context7runtime13enter_runtimeNCINvMNtNtB6_9scheduler14current_threadNtB1b_13CurrentThread8block_onNCNvCsijx5Sap2q7S_8math_gpu11run_pngtest0E0INtNtCskADBYZwJmSU_4core6result6ResultuNtNtCshJL4bhSyurA_6cutile5error5ErrorEEB2g_ [0x3ab654] in math_gpu
+=========         Host Frame: _RINvMNtNtCscEetn35JxjH_5tokio7runtime7runtimeNtB3_7Runtime8block_onNCNvCsijx5Sap2q7S_8math_gpu11run_pngtest0EB17_ [0x3d343b] in math_gpu
+=========         Host Frame: _RNvCsijx5Sap2q7S_8math_gpu4main [0x39d8db] in math_gpu
+=========         Host Frame: _RINvNtNtCs8ZKwes1zzDd_3std3sys9backtrace28___rust_begin_short_backtraceFEINtNtCskADBYZwJmSU_4core6result6ResultuNtNtCshJL4bhSyurA_6cutile5error5ErrorEB19_ECsijx5Sap2q7S_8math_gpu [0x3c91d5] in math_gpu
+=========         Host Frame: _RNCINvNtCs8ZKwes1zzDd_3std2rt10lang_startINtNtCskADBYZwJmSU_4core6result6ResultuNtNtCshJL4bhSyurA_6cutile5error5ErrorEE0Csijx5Sap2q7S_8math_gpu.llvm.16370493296697994103 [0x3be6f4] in math_gpu
+=========         Host Frame: _RNvNtCs8ZKwes1zzDd_3std2rt19lang_start_internal [0xbc6838] in math_gpu
+=========         Host Frame: main [0x3a12c4] in math_gpu
+========= 
+========= Invalid __global__ write of size 4 bytes
+=========     at png_deflate+0x480
+=========     by thread (15,0,0) in block (0,0,0)
+=========     Access to 0xe08dba000 is potentially made before memory is allocated
+=========     and is inside the nearest allocation at 0xe08cca000 of size 1,638,400 bytes
+=========     Saved host backtrace up to driver entry point at kernel launch time
+=========         Host Frame: cuLaunchKernel [0x39f164] in libcuda.so.1
+=========         Host Frame: _RNCNvMs5_NtCsg6gcUelBlvB_10cuda_async6launchNtB7_17AsyncKernelLaunch6launchs_0B9_ [0xb616f6] in math_gpu
+=========         Host Frame: _RINvMs1_NtCsg6gcUelBlvB_10cuda_async6launchNtB6_16KernelArgStorage15with_param_ptrsINtNtCskADBYZwJmSU_4core6result6ResultuNtNtCsbAVfGkb3etb_9cuda_core5error11DriverErrorENCNvMs5_B6_NtB6_17AsyncKernelLaunch6launchs_0EB8_ [0xb60454] in math_gpu
+=========         Host Frame: _RNvMs5_NtCsg6gcUelBlvB_10cuda_async6launchNtB5_17AsyncKernelLaunch6launch [0xb621d3] in math_gpu
+=========         Host Frame: _RNvXs3_NtCsg6gcUelBlvB_10cuda_async13device_futureINtB5_12DeviceFutureuNtNtB7_6launch17AsyncKernelLaunchENtNtNtCskADBYZwJmSU_4core6future6future6Future4pollCsijx5Sap2q7S_8math_gpu [0x3a5fec] in math_gpu
+=========         Host Frame: _RNCNvCsijx5Sap2q7S_8math_gpu11run_pngtest0B3_.llvm.6604491666484025085 [0x332de3] in math_gpu
+=========         Host Frame: _RINvMs1_NtNtNtCscEetn35JxjH_5tokio7runtime9scheduler14current_threadNtB6_7Context5enterINtNtNtCskADBYZwJmSU_4core4task4poll4PollINtNtB1u_6result6ResultuNtNtCshJL4bhSyurA_6cutile5error5ErrorEENCNCINvMs8_B6_NtB6_9CoreGuard8block_onNCNvCsijx5Sap2q7S_8math_gpu11run_pngtest0E00EB3J_ [0x317917] in math_gpu
+=========         Host Frame: _RINvMs2_NtNtCs8ZKwes1zzDd_3std6thread5localINtB6_8LocalKeyNtNtNtCscEetn35JxjH_5tokio7runtime7context7ContextE4withNCINvBW_13set_schedulerTINtNtCsgFX3jaOk65H_5alloc5boxed3BoxNtNtNtBY_9scheduler14current_thread4CoreEINtNtCskADBYZwJmSU_4core6option6OptionINtNtB3v_6result6ResultuNtNtCshJL4bhSyurA_6cutile5error5ErrorEEENCINvMs8_B2N_NtB2N_9CoreGuard5enterNCINvB59_8block_onNCNvCsijx5Sap2q7S_8math_gpu11run_pngtest0E0B3q_E0E0B2b_EB5Z_ [0x3c370c] in math_gpu
+=========         Host Frame: _RINvMs8_NtNtNtCscEetn35JxjH_5tokio7runtime9scheduler14current_threadNtB6_9CoreGuard8block_onNCNvCsijx5Sap2q7S_8math_gpu11run_pngtest0EB1w_ [0x317f30] in math_gpu
+=========         Host Frame: _RINvNtNtNtCscEetn35JxjH_5tokio7runtime7context7runtime13enter_runtimeNCINvMNtNtB6_9scheduler14current_threadNtB1b_13CurrentThread8block_onNCNvCsijx5Sap2q7S_8math_gpu11run_pngtest0E0INtNtCskADBYZwJmSU_4core6result6ResultuNtNtCshJL4bhSyurA_6cutile5error5ErrorEEB2g_ [0x3ab654] in math_gpu
+=========         Host Frame: _RINvMNtNtCscEetn35JxjH_5tokio7runtime7runtimeNtB3_7Runtime8block_onNCNvCsijx5Sap2q7S_8math_gpu11run_pngtest0EB17_ [0x3d343b] in math_gpu
+=========         Host Frame: _RNvCsijx5Sap2q7S_8math_gpu4main [0x39d8db] in math_gpu
+=========         Host Frame: _RINvNtNtCs8ZKwes1zzDd_3std3sys9backtrace28___rust_begin_short_backtraceFEINtNtCskADBYZwJmSU_4core6result6ResultuNtNtCshJL4bhSyurA_6cutile5error5ErrorEB19_ECsijx5Sap2q7S_8math_gpu [0x3c91d5] in math_gpu
+=========         Host Frame: _RNCINvNtCs8ZKwes1zzDd_3std2rt10lang_startINtNtCskADBYZwJmSU_4core6result6ResultuNtNtCshJL4bhSyurA_6cutile5error5ErrorEE0Csijx5Sap2q7S_8math_gpu.llvm.16370493296697994103 [0x3be6f4] in math_gpu
+=========         Host Frame: _RNvNtCs8ZKwes1zzDd_3std2rt19lang_start_internal [0xbc6838] in math_gpu
+=========         Host Frame: main [0x3a12c4] in math_gpu
+========= 
+========= Invalid __global__ write of size 4 bytes
+=========     at png_deflate+0x480
+=========     by thread (16,0,0) in block (0,0,0)
+=========     Access to 0xe08dca000 is potentially made before memory is allocated
+=========     and is inside the nearest allocation at 0xe08cca000 of size 1,638,400 bytes
+=========     Saved host backtrace up to driver entry point at kernel launch time
+=========         Host Frame: cuLaunchKernel [0x39f164] in libcuda.so.1
+=========         Host Frame: _RNCNvMs5_NtCsg6gcUelBlvB_10cuda_async6launchNtB7_17AsyncKernelLaunch6launchs_0B9_ [0xb616f6] in math_gpu
+=========         Host Frame: _RINvMs1_NtCsg6gcUelBlvB_10cuda_async6launchNtB6_16KernelArgStorage15with_param_ptrsINtNtCskADBYZwJmSU_4core6result6ResultuNtNtCsbAVfGkb3etb_9cuda_core5error11DriverErrorENCNvMs5_B6_NtB6_17AsyncKernelLaunch6launchs_0EB8_ [0xb60454] in math_gpu
+=========         Host Frame: _RNvMs5_NtCsg6gcUelBlvB_10cuda_async6launchNtB5_17AsyncKernelLaunch6launch [0xb621d3] in math_gpu
+=========         Host Frame: _RNvXs3_NtCsg6gcUelBlvB_10cuda_async13device_futureINtB5_12DeviceFutureuNtNtB7_6launch17AsyncKernelLaunchENtNtNtCskADBYZwJmSU_4core6future6future6Future4pollCsijx5Sap2q7S_8math_gpu [0x3a5fec] in math_gpu
+=========         Host Frame: _RNCNvCsijx5Sap2q7S_8math_gpu11run_pngtest0B3_.llvm.6604491666484025085 [0x332de3] in math_gpu
+=========         Host Frame: _RINvMs1_NtNtNtCscEetn35JxjH_5tokio7runtime9scheduler14current_threadNtB6_7Context5enterINtNtNtCskADBYZwJmSU_4core4task4poll4PollINtNtB1u_6result6ResultuNtNtCshJL4bhSyurA_6cutile5error5ErrorEENCNCINvMs8_B6_NtB6_9CoreGuard8block_onNCNvCsijx5Sap2q7S_8math_gpu11run_pngtest0E00EB3J_ [0x317917] in math_gpu
+=========         Host Frame: _RINvMs2_NtNtCs8ZKwes1zzDd_3std6thread5localINtB6_8LocalKeyNtNtNtCscEetn35JxjH_5tokio7runtime7context7ContextE4withNCINvBW_13set_schedulerTINtNtCsgFX3jaOk65H_5alloc5boxed3BoxNtNtNtBY_9scheduler14current_thread4CoreEINtNtCskADBYZwJmSU_4core6option6OptionINtNtB3v_6result6ResultuNtNtCshJL4bhSyurA_6cutile5error5ErrorEEENCINvMs8_B2N_NtB2N_9CoreGuard5enterNCINvB59_8block_onNCNvCsijx5Sap2q7S_8math_gpu11run_pngtest0E0B3q_E0E0B2b_EB5Z_ [0x3c370c] in math_gpu
+=========         Host Frame: _RINvMs8_NtNtNtCscEetn35JxjH_5tokio7runtime9scheduler14current_threadNtB6_9CoreGuard8block_onNCNvCsijx5Sap2q7S_8math_gpu11run_pngtest0EB1w_ [0x317f30] in math_gpu
+=========         Host Frame: _RINvNtNtNtCscEetn35JxjH_5tokio7runtime7context7runtime13enter_runtimeNCINvMNtNtB6_9scheduler14current_threadNtB1b_13CurrentThread8block_onNCNvCsijx5Sap2q7S_8math_gpu11run_pngtest0E0INtNtCskADBYZwJmSU_4core6result6ResultuNtNtCshJL4bhSyurA_6cutile5error5ErrorEEB2g_ [0x3ab654] in math_gpu
+=========         Host Frame: _RINvMNtNtCscEetn35JxjH_5tokio7runtime7runtimeNtB3_7Runtime8block_onNCNvCsijx5Sap2q7S_8math_gpu11run_pngtest0EB17_ [0x3d343b] in math_gpu
+=========         Host Frame: _RNvCsijx5Sap2q7S_8math_gpu4main [0x39d8db] in math_gpu
+=========         Host Frame: _RINvNtNtCs8ZKwes1zzDd_3std3sys9backtrace28___rust_begin_short_backtraceFEINtNtCskADBYZwJmSU_4core6result6ResultuNtNtCshJL4bhSyurA_6cutile5error5ErrorEB19_ECsijx5Sap2q7S_8math_gpu [0x3c91d5] in math_gpu
+=========         Host Frame: _RNCINvNtCs8ZKwes1zzDd_3std2rt10lang_startINtNtCskADBYZwJmSU_4core6result6ResultuNtNtCshJL4bhSyurA_6cutile5error5ErrorEE0Csijx5Sap2q7S_8math_gpu.llvm.16370493296697994103 [0x3be6f4] in math_gpu
+=========         Host Frame: _RNvNtCs8ZKwes1zzDd_3std2rt19lang_start_internal [0xbc6838] in math_gpu
+=========         Host Frame: main [0x3a12c4] in math_gpu
+========= 
+========= Invalid __global__ write of size 4 bytes
+=========     at png_deflate+0x480
+=========     by thread (17,0,0) in block (0,0,0)
+=========     Access to 0xe08dda000 is potentially made before memory is allocated
+=========     and is inside the nearest allocation at 0xe08cca000 of size 1,638,400 bytes
+=========     Saved host backtrace up to driver entry point at kernel launch time
+=========         Host Frame: cuLaunchKernel [0x39f164] in libcuda.so.1
+=========         Host Frame: _RNCNvMs5_NtCsg6gcUelBlvB_10cuda_async6launchNtB7_17AsyncKernelLaunch6launchs_0B9_ [0xb616f6] in math_gpu
+=========         Host Frame: _RINvMs1_NtCsg6gcUelBlvB_10cuda_async6launchNtB6_16KernelArgStorage15with_param_ptrsINtNtCskADBYZwJmSU_4core6result6ResultuNtNtCsbAVfGkb3etb_9cuda_core5error11DriverErrorENCNvMs5_B6_NtB6_17AsyncKernelLaunch6launchs_0EB8_ [0xb60454] in math_gpu
+=========         Host Frame: _RNvMs5_NtCsg6gcUelBlvB_10cuda_async6launchNtB5_17AsyncKernelLaunch6launch [0xb621d3] in math_gpu
+=========         Host Frame: _RNvXs3_NtCsg6gcUelBlvB_10cuda_async13device_futureINtB5_12DeviceFutureuNtNtB7_6launch17AsyncKernelLaunchENtNtNtCskADBYZwJmSU_4core6future6future6Future4pollCsijx5Sap2q7S_8math_gpu [0x3a5fec] in math_gpu
+=========         Host Frame: _RNCNvCsijx5Sap2q7S_8math_gpu11run_pngtest0B3_.llvm.6604491666484025085 [0x332de3] in math_gpu
+=========         Host Frame: _RINvMs1_NtNtNtCscEetn35JxjH_5tokio7runtime9scheduler14current_threadNtB6_7Context5enterINtNtNtCskADBYZwJmSU_4core4task4poll4PollINtNtB1u_6result6ResultuNtNtCshJL4bhSyurA_6cutile5error5ErrorEENCNCINvMs8_B6_NtB6_9CoreGuard8block_onNCNvCsijx5Sap2q7S_8math_gpu11run_pngtest0E00EB3J_ [0x317917] in math_gpu
+=========         Host Frame: _RINvMs2_NtNtCs8ZKwes1zzDd_3std6thread5localINtB6_8LocalKeyNtNtNtCscEetn35JxjH_5tokio7runtime7context7ContextE4withNCINvBW_13set_schedulerTINtNtCsgFX3jaOk65H_5alloc5boxed3BoxNtNtNtBY_9scheduler14current_thread4CoreEINtNtCskADBYZwJmSU_4core6option6OptionINtNtB3v_6result6ResultuNtNtCshJL4bhSyurA_6cutile5error5ErrorEEENCINvMs8_B2N_NtB2N_9CoreGuard5enterNCINvB59_8block_onNCNvCsijx5Sap2q7S_8math_gpu11run_pngtest0E0B3q_E0E0B2b_EB5Z_ [0x3c370c] in math_gpu
+=========         Host Frame: _RINvMs8_NtNtNtCscEetn35JxjH_5tokio7runtime9scheduler14current_threadNtB6_9CoreGuard8block_onNCNvCsijx5Sap2q7S_8math_gpu11run_pngtest0EB1w_ [0x317f30] in math_gpu
+=========         Host Frame: _RINvNtNtNtCscEetn35JxjH_5tokio7runtime7context7runtime13enter_runtimeNCINvMNtNtB6_9scheduler14current_threadNtB1b_13CurrentThread8block_onNCNvCsijx5Sap2q7S_8math_gpu11run_pngtest0E0INtNtCskADBYZwJmSU_4core6result6ResultuNtNtCshJL4bhSyurA_6cutile5error5ErrorEEB2g_ [0x3ab654] in math_gpu
+=========         Host Frame: _RINvMNtNtCscEetn35JxjH_5tokio7runtime7runtimeNtB3_7Runtime8block_onNCNvCsijx5Sap2q7S_8math_gpu11run_pngtest0EB17_ [0x3d343b] in math_gpu
+=========         Host Frame: _RNvCsijx5Sap2q7S_8math_gpu4main [0x39d8db] in math_gpu
+=========         Host Frame: _RINvNtNtCs8ZKwes1zzDd_3std3sys9backtrace28___rust_begin_short_backtraceFEINtNtCskADBYZwJmSU_4core6result6ResultuNtNtCshJL4bhSyurA_6cutile5error5ErrorEB19_ECsijx5Sap2q7S_8math_gpu [0x3c91d5] in math_gpu
+=========         Host Frame: _RNCINvNtCs8ZKwes1zzDd_3std2rt10lang_startINtNtCskADBYZwJmSU_4core6result6ResultuNtNtCshJL4bhSyurA_6cutile5error5ErrorEE0Csijx5Sap2q7S_8math_gpu.llvm.16370493296697994103 [0x3be6f4] in math_gpu
+=========         Host Frame: _RNvNtCs8ZKwes1zzDd_3std2rt19lang_start_internal [0xbc6838] in math_gpu
+=========         Host Frame: main [0x3a12c4] in math_gpu
+========= 
+========= Invalid __global__ write of size 4 bytes
+=========     at png_deflate+0x480
+=========     by thread (18,0,0) in block (0,0,0)
+=========     Access to 0xe08dea000 is potentially made before memory is allocated
+=========     and is inside the nearest allocation at 0xe08cca000 of size 1,638,400 bytes
+=========     Saved host backtrace up to driver entry point at kernel launch time
+=========         Host Frame: cuLaunchKernel [0x39f164] in libcuda.so.1
+=========         Host Frame: _RNCNvMs5_NtCsg6gcUelBlvB_10cuda_async6launchNtB7_17AsyncKernelLaunch6launchs_0B9_ [0xb616f6] in math_gpu
+=========         Host Frame: _RINvMs1_NtCsg6gcUelBlvB_10cuda_async6launchNtB6_16KernelArgStorage15with_param_ptrsINtNtCskADBYZwJmSU_4core6result6ResultuNtNtCsbAVfGkb3etb_9cuda_core5error11DriverErrorENCNvMs5_B6_NtB6_17AsyncKernelLaunch6launchs_0EB8_ [0xb60454] in math_gpu
+=========         Host Frame: _RNvMs5_NtCsg6gcUelBlvB_10cuda_async6launchNtB5_17AsyncKernelLaunch6launch [0xb621d3] in math_gpu
+=========         Host Frame: _RNvXs3_NtCsg6gcUelBlvB_10cuda_async13device_futureINtB5_12DeviceFutureuNtNtB7_6launch17AsyncKernelLaunchENtNtNtCskADBYZwJmSU_4core6future6future6Future4pollCsijx5Sap2q7S_8math_gpu [0x3a5fec] in math_gpu
+=========         Host Frame: _RNCNvCsijx5Sap2q7S_8math_gpu11run_pngtest0B3_.llvm.6604491666484025085 [0x332de3] in math_gpu
+=========         Host Frame: _RINvMs1_NtNtNtCscEetn35JxjH_5tokio7runtime9scheduler14current_threadNtB6_7Context5enterINtNtNtCskADBYZwJmSU_4core4task4poll4PollINtNtB1u_6result6ResultuNtNtCshJL4bhSyurA_6cutile5error5ErrorEENCNCINvMs8_B6_NtB6_9CoreGuard8block_onNCNvCsijx5Sap2q7S_8math_gpu11run_pngtest0E00EB3J_ [0x317917] in math_gpu
+=========         Host Frame: _RINvMs2_NtNtCs8ZKwes1zzDd_3std6thread5localINtB6_8LocalKeyNtNtNtCscEetn35JxjH_5tokio7runtime7context7ContextE4withNCINvBW_13set_schedulerTINtNtCsgFX3jaOk65H_5alloc5boxed3BoxNtNtNtBY_9scheduler14current_thread4CoreEINtNtCskADBYZwJmSU_4core6option6OptionINtNtB3v_6result6ResultuNtNtCshJL4bhSyurA_6cutile5error5ErrorEEENCINvMs8_B2N_NtB2N_9CoreGuard5enterNCINvB59_8block_onNCNvCsijx5Sap2q7S_8math_gpu11run_pngtest0E0B3q_E0E0B2b_EB5Z_ [0x3c370c] in math_gpu
+=========         Host Frame: _RINvMs8_NtNtNtCscEetn35JxjH_5tokio7runtime9scheduler14current_threadNtB6_9CoreGuard8block_onNCNvCsijx5Sap2q7S_8math_gpu11run_pngtest0EB1w_ [0x317f30] in math_gpu
+=========         Host Frame: _RINvNtNtNtCscEetn35JxjH_5tokio7runtime7context7runtime13enter_runtimeNCINvMNtNtB6_9scheduler14current_threadNtB1b_13CurrentThread8block_onNCNvCsijx5Sap2q7S_8math_gpu11run_pngtest0E0INtNtCskADBYZwJmSU_4core6result6ResultuNtNtCshJL4bhSyurA_6cutile5error5ErrorEEB2g_ [0x3ab654] in math_gpu
+=========         Host Frame: _RINvMNtNtCscEetn35JxjH_5tokio7runtime7runtimeNtB3_7Runtime8block_onNCNvCsijx5Sap2q7S_8math_gpu11run_pngtest0EB17_ [0x3d343b] in math_gpu
+=========         Host Frame: _RNvCsijx5Sap2q7S_8math_gpu4main [0x39d8db] in math_gpu
+=========         Host Frame: _RINvNtNtCs8ZKwes1zzDd_3std3sys9backtrace28___rust_begin_short_backtraceFEINtNtCskADBYZwJmSU_4core6result6ResultuNtNtCshJL4bhSyurA_6cutile5error5ErrorEB19_ECsijx5Sap2q7S_8math_gpu [0x3c91d5] in math_gpu
+=========         Host Frame: _RNCINvNtCs8ZKwes1zzDd_3std2rt10lang_startINtNtCskADBYZwJmSU_4core6result6ResultuNtNtCshJL4bhSyurA_6cutile5error5ErrorEE0Csijx5Sap2q7S_8math_gpu.llvm.16370493296697994103 [0x3be6f4] in math_gpu
+=========         Host Frame: _RNvNtCs8ZKwes1zzDd_3std2rt19lang_start_internal [0xbc6838] in math_gpu
+=========         Host Frame: main [0x3a12c4] in math_gpu
+========= 
+========= Invalid __global__ write of size 4 bytes
+=========     at png_deflate+0x480
+=========     by thread (19,0,0) in block (0,0,0)
+=========     Access to 0xe08dfa000 is potentially made before memory is allocated
+=========     and is inside the nearest allocation at 0xe08cca000 of size 1,638,400 bytes
+=========     Saved host backtrace up to driver entry point at kernel launch time
+=========         Host Frame: cuLaunchKernel [0x39f164] in libcuda.so.1
+=========         Host Frame: _RNCNvMs5_NtCsg6gcUelBlvB_10cuda_async6launchNtB7_17AsyncKernelLaunch6launchs_0B9_ [0xb616f6] in math_gpu
+=========         Host Frame: _RINvMs1_NtCsg6gcUelBlvB_10cuda_async6launchNtB6_16KernelArgStorage15with_param_ptrsINtNtCskADBYZwJmSU_4core6result6ResultuNtNtCsbAVfGkb3etb_9cuda_core5error11DriverErrorENCNvMs5_B6_NtB6_17AsyncKernelLaunch6launchs_0EB8_ [0xb60454] in math_gpu
+=========         Host Frame: _RNvMs5_NtCsg6gcUelBlvB_10cuda_async6launchNtB5_17AsyncKernelLaunch6launch [0xb621d3] in math_gpu
+=========         Host Frame: _RNvXs3_NtCsg6gcUelBlvB_10cuda_async13device_futureINtB5_12DeviceFutureuNtNtB7_6launch17AsyncKernelLaunchENtNtNtCskADBYZwJmSU_4core6future6future6Future4pollCsijx5Sap2q7S_8math_gpu [0x3a5fec] in math_gpu
+=========         Host Frame: _RNCNvCsijx5Sap2q7S_8math_gpu11run_pngtest0B3_.llvm.6604491666484025085 [0x332de3] in math_gpu
+=========         Host Frame: _RINvMs1_NtNtNtCscEetn35JxjH_5tokio7runtime9scheduler14current_threadNtB6_7Context5enterINtNtNtCskADBYZwJmSU_4core4task4poll4PollINtNtB1u_6result6ResultuNtNtCshJL4bhSyurA_6cutile5error5ErrorEENCNCINvMs8_B6_NtB6_9CoreGuard8block_onNCNvCsijx5Sap2q7S_8math_gpu11run_pngtest0E00EB3J_ [0x317917] in math_gpu
+=========         Host Frame: _RINvMs2_NtNtCs8ZKwes1zzDd_3std6thread5localINtB6_8LocalKeyNtNtNtCscEetn35JxjH_5tokio7runtime7context7ContextE4withNCINvBW_13set_schedulerTINtNtCsgFX3jaOk65H_5alloc5boxed3BoxNtNtNtBY_9scheduler14current_thread4CoreEINtNtCskADBYZwJmSU_4core6option6OptionINtNtB3v_6result6ResultuNtNtCshJL4bhSyurA_6cutile5error5ErrorEEENCINvMs8_B2N_NtB2N_9CoreGuard5enterNCINvB59_8block_onNCNvCsijx5Sap2q7S_8math_gpu11run_pngtest0E0B3q_E0E0B2b_EB5Z_ [0x3c370c] in math_gpu
+=========         Host Frame: _RINvMs8_NtNtNtCscEetn35JxjH_5tokio7runtime9scheduler14current_threadNtB6_9CoreGuard8block_onNCNvCsijx5Sap2q7S_8math_gpu11run_pngtest0EB1w_ [0x317f30] in math_gpu
+=========         Host Frame: _RINvNtNtNtCscEetn35JxjH_5tokio7runtime7context7runtime13enter_runtimeNCINvMNtNtB6_9scheduler14current_threadNtB1b_13CurrentThread8block_onNCNvCsijx5Sap2q7S_8math_gpu11run_pngtest0E0INtNtCskADBYZwJmSU_4core6result6ResultuNtNtCshJL4bhSyurA_6cutile5error5ErrorEEB2g_ [0x3ab654] in math_gpu
+=========         Host Frame: _RINvMNtNtCscEetn35JxjH_5tokio7runtime7runtimeNtB3_7Runtime8block_onNCNvCsijx5Sap2q7S_8math_gpu11run_pngtest0EB17_ [0x3d343b] in math_gpu
+=========         Host Frame: _RNvCsijx5Sap2q7S_8math_gpu4main [0x39d8db] in math_gpu
+=========         Host Frame: _RINvNtNtCs8ZKwes1zzDd_3std3sys9backtrace28___rust_begin_short_backtraceFEINtNtCskADBYZwJmSU_4core6result6ResultuNtNtCshJL4bhSyurA_6cutile5error5ErrorEB19_ECsijx5Sap2q7S_8math_gpu [0x3c91d5] in math_gpu
+=========         Host Frame: _RNCINvNtCs8ZKwes1zzDd_3std2rt10lang_startINtNtCskADBYZwJmSU_4core6result6ResultuNtNtCshJL4bhSyurA_6cutile5error5ErrorEE0Csijx5Sap2q7S_8math_gpu.llvm.16370493296697994103 [0x3be6f4] in math_gpu
+=========         Host Frame: _RNvNtCs8ZKwes1zzDd_3std2rt19lang_start_internal [0xbc6838] in math_gpu
+=========         Host Frame: main [0x3a12c4] in math_gpu
+========= 
+========= Invalid __global__ write of size 4 bytes
+=========     at png_deflate+0x480
+=========     by thread (20,0,0) in block (0,0,0)
+=========     Access to 0xe08e0a000 is potentially made before memory is allocated
+=========     and is inside the nearest allocation at 0xe08cca000 of size 1,638,400 bytes
+=========     Saved host backtrace up to driver entry point at kernel launch time
+=========         Host Frame: cuLaunchKernel [0x39f164] in libcuda.so.1
+=========         Host Frame: _RNCNvMs5_NtCsg6gcUelBlvB_10cuda_async6launchNtB7_17AsyncKernelLaunch6launchs_0B9_ [0xb616f6] in math_gpu
+=========         Host Frame: _RINvMs1_NtCsg6gcUelBlvB_10cuda_async6launchNtB6_16KernelArgStorage15with_param_ptrsINtNtCskADBYZwJmSU_4core6result6ResultuNtNtCsbAVfGkb3etb_9cuda_core5error11DriverErrorENCNvMs5_B6_NtB6_17AsyncKernelLaunch6launchs_0EB8_ [0xb60454] in math_gpu
+=========         Host Frame: _RNvMs5_NtCsg6gcUelBlvB_10cuda_async6launchNtB5_17AsyncKernelLaunch6launch [0xb621d3] in math_gpu
+=========         Host Frame: _RNvXs3_NtCsg6gcUelBlvB_10cuda_async13device_futureINtB5_12DeviceFutureuNtNtB7_6launch17AsyncKernelLaunchENtNtNtCskADBYZwJmSU_4core6future6future6Future4pollCsijx5Sap2q7S_8math_gpu [0x3a5fec] in math_gpu
+=========         Host Frame: _RNCNvCsijx5Sap2q7S_8math_gpu11run_pngtest0B3_.llvm.6604491666484025085 [0x332de3] in math_gpu
+=========         Host Frame: _RINvMs1_NtNtNtCscEetn35JxjH_5tokio7runtime9scheduler14current_threadNtB6_7Context5enterINtNtNtCskADBYZwJmSU_4core4task4poll4PollINtNtB1u_6result6ResultuNtNtCshJL4bhSyurA_6cutile5error5ErrorEENCNCINvMs8_B6_NtB6_9CoreGuard8block_onNCNvCsijx5Sap2q7S_8math_gpu11run_pngtest0E00EB3J_ [0x317917] in math_gpu
+=========         Host Frame: _RINvMs2_NtNtCs8ZKwes1zzDd_3std6thread5localINtB6_8LocalKeyNtNtNtCscEetn35JxjH_5tokio7runtime7context7ContextE4withNCINvBW_13set_schedulerTINtNtCsgFX3jaOk65H_5alloc5boxed3BoxNtNtNtBY_9scheduler14current_thread4CoreEINtNtCskADBYZwJmSU_4core6option6OptionINtNtB3v_6result6ResultuNtNtCshJL4bhSyurA_6cutile5error5ErrorEEENCINvMs8_B2N_NtB2N_9CoreGuard5enterNCINvB59_8block_onNCNvCsijx5Sap2q7S_8math_gpu11run_pngtest0E0B3q_E0E0B2b_EB5Z_ [0x3c370c] in math_gpu
+=========         Host Frame: _RINvMs8_NtNtNtCscEetn35JxjH_5tokio7runtime9scheduler14current_threadNtB6_9CoreGuard8block_onNCNvCsijx5Sap2q7S_8math_gpu11run_pngtest0EB1w_ [0x317f30] in math_gpu
+=========         Host Frame: _RINvNtNtNtCscEetn35JxjH_5tokio7runtime7context7runtime13enter_runtimeNCINvMNtNtB6_9scheduler14current_threadNtB1b_13CurrentThread8block_onNCNvCsijx5Sap2q7S_8math_gpu11run_pngtest0E0INtNtCskADBYZwJmSU_4core6result6ResultuNtNtCshJL4bhSyurA_6cutile5error5ErrorEEB2g_ [0x3ab654] in math_gpu
+=========         Host Frame: _RINvMNtNtCscEetn35JxjH_5tokio7runtime7runtimeNtB3_7Runtime8block_onNCNvCsijx5Sap2q7S_8math_gpu11run_pngtest0EB17_ [0x3d343b] in math_gpu
+=========         Host Frame: _RNvCsijx5Sap2q7S_8math_gpu4main [0x39d8db] in math_gpu
+=========         Host Frame: _RINvNtNtCs8ZKwes1zzDd_3std3sys9backtrace28___rust_begin_short_backtraceFEINtNtCskADBYZwJmSU_4core6result6ResultuNtNtCshJL4bhSyurA_6cutile5error5ErrorEB19_ECsijx5Sap2q7S_8math_gpu [0x3c91d5] in math_gpu
+=========         Host Frame: _RNCINvNtCs8ZKwes1zzDd_3std2rt10lang_startINtNtCskADBYZwJmSU_4core6result6ResultuNtNtCshJL4bhSyurA_6cutile5error5ErrorEE0Csijx5Sap2q7S_8math_gpu.llvm.16370493296697994103 [0x3be6f4] in math_gpu
+=========         Host Frame: _RNvNtCs8ZKwes1zzDd_3std2rt19lang_start_internal [0xbc6838] in math_gpu
+=========         Host Frame: main [0x3a12c4] in math_gpu
+========= 
+========= Invalid __global__ write of size 4 bytes
+=========     at png_deflate+0x480
+=========     by thread (21,0,0) in block (0,0,0)
+=========     Access to 0xe08e1a000 is potentially made before memory is allocated
+=========     and is inside the nearest allocation at 0xe08cca000 of size 1,638,400 bytes
+=========     Saved host backtrace up to driver entry point at kernel launch time
+=========         Host Frame: cuLaunchKernel [0x39f164] in libcuda.so.1
+=========         Host Frame: _RNCNvMs5_NtCsg6gcUelBlvB_10cuda_async6launchNtB7_17AsyncKernelLaunch6launchs_0B9_ [0xb616f6] in math_gpu
+=========         Host Frame: _RINvMs1_NtCsg6gcUelBlvB_10cuda_async6launchNtB6_16KernelArgStorage15with_param_ptrsINtNtCskADBYZwJmSU_4core6result6ResultuNtNtCsbAVfGkb3etb_9cuda_core5error11DriverErrorENCNvMs5_B6_NtB6_17AsyncKernelLaunch6launchs_0EB8_ [0xb60454] in math_gpu
+=========         Host Frame: _RNvMs5_NtCsg6gcUelBlvB_10cuda_async6launchNtB5_17AsyncKernelLaunch6launch [0xb621d3] in math_gpu
+=========         Host Frame: _RNvXs3_NtCsg6gcUelBlvB_10cuda_async13device_futureINtB5_12DeviceFutureuNtNtB7_6launch17AsyncKernelLaunchENtNtNtCskADBYZwJmSU_4core6future6future6Future4pollCsijx5Sap2q7S_8math_gpu [0x3a5fec] in math_gpu
+=========         Host Frame: _RNCNvCsijx5Sap2q7S_8math_gpu11run_pngtest0B3_.llvm.6604491666484025085 [0x332de3] in math_gpu
+=========         Host Frame: _RINvMs1_NtNtNtCscEetn35JxjH_5tokio7runtime9scheduler14current_threadNtB6_7Context5enterINtNtNtCskADBYZwJmSU_4core4task4poll4PollINtNtB1u_6result6ResultuNtNtCshJL4bhSyurA_6cutile5error5ErrorEENCNCINvMs8_B6_NtB6_9CoreGuard8block_onNCNvCsijx5Sap2q7S_8math_gpu11run_pngtest0E00EB3J_ [0x317917] in math_gpu
+=========         Host Frame: _RINvMs2_NtNtCs8ZKwes1zzDd_3std6thread5localINtB6_8LocalKeyNtNtNtCscEetn35JxjH_5tokio7runtime7context7ContextE4withNCINvBW_13set_schedulerTINtNtCsgFX3jaOk65H_5alloc5boxed3BoxNtNtNtBY_9scheduler14current_thread4CoreEINtNtCskADBYZwJmSU_4core6option6OptionINtNtB3v_6result6ResultuNtNtCshJL4bhSyurA_6cutile5error5ErrorEEENCINvMs8_B2N_NtB2N_9CoreGuard5enterNCINvB59_8block_onNCNvCsijx5Sap2q7S_8math_gpu11run_pngtest0E0B3q_E0E0B2b_EB5Z_ [0x3c370c] in math_gpu
+=========         Host Frame: _RINvMs8_NtNtNtCscEetn35JxjH_5tokio7runtime9scheduler14current_threadNtB6_9CoreGuard8block_onNCNvCsijx5Sap2q7S_8math_gpu11run_pngtest0EB1w_ [0x317f30] in math_gpu
+=========         Host Frame: _RINvNtNtNtCscEetn35JxjH_5tokio7runtime7context7runtime13enter_runtimeNCINvMNtNtB6_9scheduler14current_threadNtB1b_13CurrentThread8block_onNCNvCsijx5Sap2q7S_8math_gpu11run_pngtest0E0INtNtCskADBYZwJmSU_4core6result6ResultuNtNtCshJL4bhSyurA_6cutile5error5ErrorEEB2g_ [0x3ab654] in math_gpu
+=========         Host Frame: _RINvMNtNtCscEetn35JxjH_5tokio7runtime7runtimeNtB3_7Runtime8block_onNCNvCsijx5Sap2q7S_8math_gpu11run_pngtest0EB17_ [0x3d343b] in math_gpu
+=========         Host Frame: _RNvCsijx5Sap2q7S_8math_gpu4main [0x39d8db] in math_gpu
+=========         Host Frame: _RINvNtNtCs8ZKwes1zzDd_3std3sys9backtrace28___rust_begin_short_backtraceFEINtNtCskADBYZwJmSU_4core6result6ResultuNtNtCshJL4bhSyurA_6cutile5error5ErrorEB19_ECsijx5Sap2q7S_8math_gpu [0x3c91d5] in math_gpu
+=========         Host Frame: _RNCINvNtCs8ZKwes1zzDd_3std2rt10lang_startINtNtCskADBYZwJmSU_4core6result6ResultuNtNtCshJL4bhSyurA_6cutile5error5ErrorEE0Csijx5Sap2q7S_8math_gpu.llvm.16370493296697994103 [0x3be6f4] in math_gpu
+=========         Host Frame: _RNvNtCs8ZKwes1zzDd_3std2rt19lang_start_internal [0xbc6838] in math_gpu
+=========         Host Frame: main [0x3a12c4] in math_gpu
+========= 
+========= Invalid __global__ write of size 4 bytes
+=========     at png_deflate+0x480
+=========     by thread (22,0,0) in block (0,0,0)
+=========     Access to 0xe08e2a000 is potentially made before memory is allocated
+=========     and is inside the nearest allocation at 0xe08cca000 of size 1,638,400 bytes
+=========     Saved host backtrace up to driver entry point at kernel launch time
+=========         Host Frame: cuLaunchKernel [0x39f164] in libcuda.so.1
+=========         Host Frame: _RNCNvMs5_NtCsg6gcUelBlvB_10cuda_async6launchNtB7_17AsyncKernelLaunch6launchs_0B9_ [0xb616f6] in math_gpu
+=========         Host Frame: _RINvMs1_NtCsg6gcUelBlvB_10cuda_async6launchNtB6_16KernelArgStorage15with_param_ptrsINtNtCskADBYZwJmSU_4core6result6ResultuNtNtCsbAVfGkb3etb_9cuda_core5error11DriverErrorENCNvMs5_B6_NtB6_17AsyncKernelLaunch6launchs_0EB8_ [0xb60454] in math_gpu
+=========         Host Frame: _RNvMs5_NtCsg6gcUelBlvB_10cuda_async6launchNtB5_17AsyncKernelLaunch6launch [0xb621d3] in math_gpu
+=========         Host Frame: _RNvXs3_NtCsg6gcUelBlvB_10cuda_async13device_futureINtB5_12DeviceFutureuNtNtB7_6launch17AsyncKernelLaunchENtNtNtCskADBYZwJmSU_4core6future6future6Future4pollCsijx5Sap2q7S_8math_gpu [0x3a5fec] in math_gpu
+=========         Host Frame: _RNCNvCsijx5Sap2q7S_8math_gpu11run_pngtest0B3_.llvm.6604491666484025085 [0x332de3] in math_gpu
+=========         Host Frame: _RINvMs1_NtNtNtCscEetn35JxjH_5tokio7runtime9scheduler14current_threadNtB6_7Context5enterINtNtNtCskADBYZwJmSU_4core4task4poll4PollINtNtB1u_6result6ResultuNtNtCshJL4bhSyurA_6cutile5error5ErrorEENCNCINvMs8_B6_NtB6_9CoreGuard8block_onNCNvCsijx5Sap2q7S_8math_gpu11run_pngtest0E00EB3J_ [0x317917] in math_gpu
+=========         Host Frame: _RINvMs2_NtNtCs8ZKwes1zzDd_3std6thread5localINtB6_8LocalKeyNtNtNtCscEetn35JxjH_5tokio7runtime7context7ContextE4withNCINvBW_13set_schedulerTINtNtCsgFX3jaOk65H_5alloc5boxed3BoxNtNtNtBY_9scheduler14current_thread4CoreEINtNtCskADBYZwJmSU_4core6option6OptionINtNtB3v_6result6ResultuNtNtCshJL4bhSyurA_6cutile5error5ErrorEEENCINvMs8_B2N_NtB2N_9CoreGuard5enterNCINvB59_8block_onNCNvCsijx5Sap2q7S_8math_gpu11run_pngtest0E0B3q_E0E0B2b_EB5Z_ [0x3c370c] in math_gpu
+=========         Host Frame: _RINvMs8_NtNtNtCscEetn35JxjH_5tokio7runtime9scheduler14current_threadNtB6_9CoreGuard8block_onNCNvCsijx5Sap2q7S_8math_gpu11run_pngtest0EB1w_ [0x317f30] in math_gpu
+=========         Host Frame: _RINvNtNtNtCscEetn35JxjH_5tokio7runtime7context7runtime13enter_runtimeNCINvMNtNtB6_9scheduler14current_threadNtB1b_13CurrentThread8block_onNCNvCsijx5Sap2q7S_8math_gpu11run_pngtest0E0INtNtCskADBYZwJmSU_4core6result6ResultuNtNtCshJL4bhSyurA_6cutile5error5ErrorEEB2g_ [0x3ab654] in math_gpu
+=========         Host Frame: _RINvMNtNtCscEetn35JxjH_5tokio7runtime7runtimeNtB3_7Runtime8block_onNCNvCsijx5Sap2q7S_8math_gpu11run_pngtest0EB17_ [0x3d343b] in math_gpu
+=========         Host Frame: _RNvCsijx5Sap2q7S_8math_gpu4main [0x39d8db] in math_gpu
+=========         Host Frame: _RINvNtNtCs8ZKwes1zzDd_3std3sys9backtrace28___rust_begin_short_backtraceFEINtNtCskADBYZwJmSU_4core6result6ResultuNtNtCshJL4bhSyurA_6cutile5error5ErrorEB19_ECsijx5Sap2q7S_8math_gpu [0x3c91d5] in math_gpu
+=========         Host Frame: _RNCINvNtCs8ZKwes1zzDd_3std2rt10lang_startINtNtCskADBYZwJmSU_4core6result6ResultuNtNtCshJL4bhSyurA_6cutile5error5ErrorEE0Csijx5Sap2q7S_8math_gpu.llvm.16370493296697994103 [0x3be6f4] in math_gpu
+=========         Host Frame: _RNvNtCs8ZKwes1zzDd_3std2rt19lang_start_internal [0xbc6838] in math_gpu
+=========         Host Frame: main [0x3a12c4] in math_gpu
+========= 
+========= Invalid __global__ write of size 4 bytes
+=========     at png_deflate+0x480
+=========     by thread (23,0,0) in block (0,0,0)
+=========     Access to 0xe08e3a000 is potentially made before memory is allocated
+=========     and is inside the nearest allocation at 0xe08cca000 of size 1,638,400 bytes
+=========     Saved host backtrace up to driver entry point at kernel launch time
+=========         Host Frame: cuLaunchKernel [0x39f164] in libcuda.so.1
+=========         Host Frame: _RNCNvMs5_NtCsg6gcUelBlvB_10cuda_async6launchNtB7_17AsyncKernelLaunch6launchs_0B9_ [0xb616f6] in math_gpu
+=========         Host Frame: _RINvMs1_NtCsg6gcUelBlvB_10cuda_async6launchNtB6_16KernelArgStorage15with_param_ptrsINtNtCskADBYZwJmSU_4core6result6ResultuNtNtCsbAVfGkb3etb_9cuda_core5error11DriverErrorENCNvMs5_B6_NtB6_17AsyncKernelLaunch6launchs_0EB8_ [0xb60454] in math_gpu
+=========         Host Frame: _RNvMs5_NtCsg6gcUelBlvB_10cuda_async6launchNtB5_17AsyncKernelLaunch6launch [0xb621d3] in math_gpu
+=========         Host Frame: _RNvXs3_NtCsg6gcUelBlvB_10cuda_async13device_futureINtB5_12DeviceFutureuNtNtB7_6launch17AsyncKernelLaunchENtNtNtCskADBYZwJmSU_4core6future6future6Future4pollCsijx5Sap2q7S_8math_gpu [0x3a5fec] in math_gpu
+=========         Host Frame: _RNCNvCsijx5Sap2q7S_8math_gpu11run_pngtest0B3_.llvm.6604491666484025085 [0x332de3] in math_gpu
+=========         Host Frame: _RINvMs1_NtNtNtCscEetn35JxjH_5tokio7runtime9scheduler14current_threadNtB6_7Context5enterINtNtNtCskADBYZwJmSU_4core4task4poll4PollINtNtB1u_6result6ResultuNtNtCshJL4bhSyurA_6cutile5error5ErrorEENCNCINvMs8_B6_NtB6_9CoreGuard8block_onNCNvCsijx5Sap2q7S_8math_gpu11run_pngtest0E00EB3J_ [0x317917] in math_gpu
+=========         Host Frame: _RINvMs2_NtNtCs8ZKwes1zzDd_3std6thread5localINtB6_8LocalKeyNtNtNtCscEetn35JxjH_5tokio7runtime7context7ContextE4withNCINvBW_13set_schedulerTINtNtCsgFX3jaOk65H_5alloc5boxed3BoxNtNtNtBY_9scheduler14current_thread4CoreEINtNtCskADBYZwJmSU_4core6option6OptionINtNtB3v_6result6ResultuNtNtCshJL4bhSyurA_6cutile5error5ErrorEEENCINvMs8_B2N_NtB2N_9CoreGuard5enterNCINvB59_8block_onNCNvCsijx5Sap2q7S_8math_gpu11run_pngtest0E0B3q_E0E0B2b_EB5Z_ [0x3c370c] in math_gpu
+=========         Host Frame: _RINvMs8_NtNtNtCscEetn35JxjH_5tokio7runtime9scheduler14current_threadNtB6_9CoreGuard8block_onNCNvCsijx5Sap2q7S_8math_gpu11run_pngtest0EB1w_ [0x317f30] in math_gpu
+=========         Host Frame: _RINvNtNtNtCscEetn35JxjH_5tokio7runtime7context7runtime13enter_runtimeNCINvMNtNtB6_9scheduler14current_threadNtB1b_13CurrentThread8block_onNCNvCsijx5Sap2q7S_8math_gpu11run_pngtest0E0INtNtCskADBYZwJmSU_4core6result6ResultuNtNtCshJL4bhSyurA_6cutile5error5ErrorEEB2g_ [0x3ab654] in math_gpu
+=========         Host Frame: _RINvMNtNtCscEetn35JxjH_5tokio7runtime7runtimeNtB3_7Runtime8block_onNCNvCsijx5Sap2q7S_8math_gpu11run_pngtest0EB17_ [0x3d343b] in math_gpu
+=========         Host Frame: _RNvCsijx5Sap2q7S_8math_gpu4main [0x39d8db] in math_gpu
+=========         Host Frame: _RINvNtNtCs8ZKwes1zzDd_3std3sys9backtrace28___rust_begin_short_backtraceFEINtNtCskADBYZwJmSU_4core6result6ResultuNtNtCshJL4bhSyurA_6cutile5error5ErrorEB19_ECsijx5Sap2q7S_8math_gpu [0x3c91d5] in math_gpu
+=========         Host Frame: _RNCINvNtCs8ZKwes1zzDd_3std2rt10lang_startINtNtCskADBYZwJmSU_4core6result6ResultuNtNtCshJL4bhSyurA_6cutile5error5ErrorEE0Csijx5Sap2q7S_8math_gpu.llvm.16370493296697994103 [0x3be6f4] in math_gpu
+=========         Host Frame: _RNvNtCs8ZKwes1zzDd_3std2rt19lang_start_internal [0xbc6838] in math_gpu
+=========         Host Frame: main [0x3a12c4] in math_gpu
+========= 
+========= Invalid __global__ write of size 4 bytes
+=========     at png_deflate+0x480
+=========     by thread (24,0,0) in block (0,0,0)
+=========     Access to 0xe08e4a000 is potentially made before memory is allocated
+=========     and is inside the nearest allocation at 0xe08cca000 of size 1,638,400 bytes
+=========     Saved host backtrace up to driver entry point at kernel launch time
+=========         Host Frame: cuLaunchKernel [0x39f164] in libcuda.so.1
+=========         Host Frame: _RNCNvMs5_NtCsg6gcUelBlvB_10cuda_async6launchNtB7_17AsyncKernelLaunch6launchs_0B9_ [0xb616f6] in math_gpu
+=========         Host Frame: _RINvMs1_NtCsg6gcUelBlvB_10cuda_async6launchNtB6_16KernelArgStorage15with_param_ptrsINtNtCskADBYZwJmSU_4core6result6ResultuNtNtCsbAVfGkb3etb_9cuda_core5error11DriverErrorENCNvMs5_B6_NtB6_17AsyncKernelLaunch6launchs_0EB8_ [0xb60454] in math_gpu
+=========         Host Frame: _RNvMs5_NtCsg6gcUelBlvB_10cuda_async6launchNtB5_17AsyncKernelLaunch6launch [0xb621d3] in math_gpu
+=========         Host Frame: _RNvXs3_NtCsg6gcUelBlvB_10cuda_async13device_futureINtB5_12DeviceFutureuNtNtB7_6launch17AsyncKernelLaunchENtNtNtCskADBYZwJmSU_4core6future6future6Future4pollCsijx5Sap2q7S_8math_gpu [0x3a5fec] in math_gpu
+=========         Host Frame: _RNCNvCsijx5Sap2q7S_8math_gpu11run_pngtest0B3_.llvm.6604491666484025085 [0x332de3] in math_gpu
+=========         Host Frame: _RINvMs1_NtNtNtCscEetn35JxjH_5tokio7runtime9scheduler14current_threadNtB6_7Context5enterINtNtNtCskADBYZwJmSU_4core4task4poll4PollINtNtB1u_6result6ResultuNtNtCshJL4bhSyurA_6cutile5error5ErrorEENCNCINvMs8_B6_NtB6_9CoreGuard8block_onNCNvCsijx5Sap2q7S_8math_gpu11run_pngtest0E00EB3J_ [0x317917] in math_gpu
+=========         Host Frame: _RINvMs2_NtNtCs8ZKwes1zzDd_3std6thread5localINtB6_8LocalKeyNtNtNtCscEetn35JxjH_5tokio7runtime7context7ContextE4withNCINvBW_13set_schedulerTINtNtCsgFX3jaOk65H_5alloc5boxed3BoxNtNtNtBY_9scheduler14current_thread4CoreEINtNtCskADBYZwJmSU_4core6option6OptionINtNtB3v_6result6ResultuNtNtCshJL4bhSyurA_6cutile5error5ErrorEEENCINvMs8_B2N_NtB2N_9CoreGuard5enterNCINvB59_8block_onNCNvCsijx5Sap2q7S_8math_gpu11run_pngtest0E0B3q_E0E0B2b_EB5Z_ [0x3c370c] in math_gpu
+=========         Host Frame: _RINvMs8_NtNtNtCscEetn35JxjH_5tokio7runtime9scheduler14current_threadNtB6_9CoreGuard8block_onNCNvCsijx5Sap2q7S_8math_gpu11run_pngtest0EB1w_ [0x317f30] in math_gpu
+=========         Host Frame: _RINvNtNtNtCscEetn35JxjH_5tokio7runtime7context7runtime13enter_runtimeNCINvMNtNtB6_9scheduler14current_threadNtB1b_13CurrentThread8block_onNCNvCsijx5Sap2q7S_8math_gpu11run_pngtest0E0INtNtCskADBYZwJmSU_4core6result6ResultuNtNtCshJL4bhSyurA_6cutile5error5ErrorEEB2g_ [0x3ab654] in math_gpu
+=========         Host Frame: _RINvMNtNtCscEetn35JxjH_5tokio7runtime7runtimeNtB3_7Runtime8block_onNCNvCsijx5Sap2q7S_8math_gpu11run_pngtest0EB17_ [0x3d343b] in math_gpu
+=========         Host Frame: _RNvCsijx5Sap2q7S_8math_gpu4main [0x39d8db] in math_gpu
+=========         Host Frame: _RINvNtNtCs8ZKwes1zzDd_3std3sys9backtrace28___rust_begin_short_backtraceFEINtNtCskADBYZwJmSU_4core6result6ResultuNtNtCshJL4bhSyurA_6cutile5error5ErrorEB19_ECsijx5Sap2q7S_8math_gpu [0x3c91d5] in math_gpu
+=========         Host Frame: _RNCINvNtCs8ZKwes1zzDd_3std2rt10lang_startINtNtCskADBYZwJmSU_4core6result6ResultuNtNtCshJL4bhSyurA_6cutile5error5ErrorEE0Csijx5Sap2q7S_8math_gpu.llvm.16370493296697994103 [0x3be6f4] in math_gpu
+=========         Host Frame: _RNvNtCs8ZKwes1zzDd_3std2rt19lang_start_internal [0xbc6838] in math_gpu
+=========         Host Frame: main [0x3a12c4] in math_gpu
+========= 
+========= Program hit CUDA_ERROR_LAUNCH_FAILED (error 719) due to "unspecified launch failure" on CUDA API call to cuStreamQuery.
+=========     Saved host backtrace up to driver entry point at error
+=========         Host Frame: _RNvMso_NtCsbAVfGkb3etb_9cuda_core7runtimeNtB5_6Stream5query [0xb67dc3] in math_gpu
+=========         Host Frame: _RNCNvNtCsg6gcUelBlvB_10cuda_async7reactor17probe_stale_slots0B5_ [0xb58bd2] in math_gpu
+=========         Host Frame: _RNvMs_NtCsg6gcUelBlvB_10cuda_async10slot_tableINtB4_9SlotTableNtNtB6_7reactor12RegistrationNtB10_9CudaFlagsE10scan_innerB6_ [0xb5bc91] in math_gpu
+=========         Host Frame: _RNvNtCsg6gcUelBlvB_10cuda_async7reactor9scan_loop [0xb5a013] in math_gpu
+=========         Host Frame: _RINvNtNtCs8ZKwes1zzDd_3std3sys9backtrace28___rust_begin_short_backtraceNvNtCsg6gcUelBlvB_10cuda_async7reactor9scan_loopuEB1b_ [0xb52d1d] in math_gpu
+=========         Host Frame: _RNSNvYNCINvNtNtCs8ZKwes1zzDd_3std6thread9lifecycle15spawn_uncheckedNvNtCsg6gcUelBlvB_10cuda_async7reactor9scan_loopuEs_0INtNtNtCskADBYZwJmSU_4core3ops8function6FnOnceuE9call_once6vtableB17_ [0xb5b712] in math_gpu
+=========         Host Frame: _RNvNvMs0_NtNtNtCs8ZKwes1zzDd_3std3sys6thread4unixNtB7_6Thread3new12thread_start [0xbcf458] in math_gpu
+=========         Host Frame:  [0x9c873] in libc.so.6
+=========         Host Frame: __clone [0x129903] in libc.so.6
+========= 
+========= CUDA API Error: Sticky error detected
+=========     Saved host backtrace up to driver entry point at error
+=========         Host Frame: cuStreamIsCapturing [0x3a108f] in libcuda.so.1
+=========         Host Frame: _RNvNtCsg6gcUelBlvB_10cuda_async13device_future12probe_stream [0xb5c77b] in math_gpu
+=========         Host Frame: _RNvXs3_NtCsg6gcUelBlvB_10cuda_async13device_futureINtB5_12DeviceFutureuNtNtB7_6launch17AsyncKernelLaunchENtNtNtCskADBYZwJmSU_4core6future6future6Future4pollCsijx5Sap2q7S_8math_gpu [0x3a5dfa] in math_gpu
+=========         Host Frame: _RNCNvCsijx5Sap2q7S_8math_gpu11run_pngtest0B3_.llvm.6604491666484025085 [0x332de3] in math_gpu
+=========         Host Frame: _RINvMs1_NtNtNtCscEetn35JxjH_5tokio7runtime9scheduler14current_threadNtB6_7Context5enterINtNtNtCskADBYZwJmSU_4core4task4poll4PollINtNtB1u_6result6ResultuNtNtCshJL4bhSyurA_6cutile5error5ErrorEENCNCINvMs8_B6_NtB6_9CoreGuard8block_onNCNvCsijx5Sap2q7S_8math_gpu11run_pngtest0E00EB3J_ [0x317917] in math_gpu
+=========         Host Frame: _RINvMs2_NtNtCs8ZKwes1zzDd_3std6thread5localINtB6_8LocalKeyNtNtNtCscEetn35JxjH_5tokio7runtime7context7ContextE4withNCINvBW_13set_schedulerTINtNtCsgFX3jaOk65H_5alloc5boxed3BoxNtNtNtBY_9scheduler14current_thread4CoreEINtNtCskADBYZwJmSU_4core6option6OptionINtNtB3v_6result6ResultuNtNtCshJL4bhSyurA_6cutile5error5ErrorEEENCINvMs8_B2N_NtB2N_9CoreGuard5enterNCINvB59_8block_onNCNvCsijx5Sap2q7S_8math_gpu11run_pngtest0E0B3q_E0E0B2b_EB5Z_ [0x3c370c] in math_gpu
+=========         Host Frame: _RINvMs8_NtNtNtCscEetn35JxjH_5tokio7runtime9scheduler14current_threadNtB6_9CoreGuard8block_onNCNvCsijx5Sap2q7S_8math_gpu11run_pngtest0EB1w_ [0x317f30] in math_gpu
+=========         Host Frame: _RINvNtNtNtCscEetn35JxjH_5tokio7runtime7context7runtime13enter_runtimeNCINvMNtNtB6_9scheduler14current_threadNtB1b_13CurrentThread8block_onNCNvCsijx5Sap2q7S_8math_gpu11run_pngtest0E0INtNtCskADBYZwJmSU_4core6result6ResultuNtNtCshJL4bhSyurA_6cutile5error5ErrorEEB2g_ [0x3ab654] in math_gpu
+=========         Host Frame: _RINvMNtNtCscEetn35JxjH_5tokio7runtime7runtimeNtB3_7Runtime8block_onNCNvCsijx5Sap2q7S_8math_gpu11run_pngtest0EB17_ [0x3d343b] in math_gpu
+=========         Host Frame: _RNvCsijx5Sap2q7S_8math_gpu4main [0x39d8db] in math_gpu
+=========         Host Frame: _RINvNtNtCs8ZKwes1zzDd_3std3sys9backtrace28___rust_begin_short_backtraceFEINtNtCskADBYZwJmSU_4core6result6ResultuNtNtCshJL4bhSyurA_6cutile5error5ErrorEB19_ECsijx5Sap2q7S_8math_gpu [0x3c91d5] in math_gpu
+=========         Host Frame: _RNCINvNtCs8ZKwes1zzDd_3std2rt10lang_startINtNtCskADBYZwJmSU_4core6result6ResultuNtNtCshJL4bhSyurA_6cutile5error5ErrorEE0Csijx5Sap2q7S_8math_gpu.llvm.16370493296697994103 [0x3be6f4] in math_gpu
+=========         Host Frame: _RNvNtCs8ZKwes1zzDd_3std2rt19lang_start_internal [0xbc6838] in math_gpu
+=========         Host Frame: main [0x3a12c4] in math_gpu
+========= 
+========= Program hit CUDA_ERROR_LAUNCH_FAILED (error 719) due to "unspecified launch failure" on CUDA API call to cuStreamIsCapturing.
+=========     Saved host backtrace up to driver entry point at error
+=========         Host Frame: _RNvNtCsg6gcUelBlvB_10cuda_async13device_future12probe_stream [0xb5c77b] in math_gpu
+=========         Host Frame: _RNvXs3_NtCsg6gcUelBlvB_10cuda_async13device_futureINtB5_12DeviceFutureuNtNtB7_6launch17AsyncKernelLaunchENtNtNtCskADBYZwJmSU_4core6future6future6Future4pollCsijx5Sap2q7S_8math_gpu [0x3a5dfa] in math_gpu
+=========         Host Frame: _RNCNvCsijx5Sap2q7S_8math_gpu11run_pngtest0B3_.llvm.6604491666484025085 [0x332de3] in math_gpu
+=========         Host Frame: _RINvMs1_NtNtNtCscEetn35JxjH_5tokio7runtime9scheduler14current_threadNtB6_7Context5enterINtNtNtCskADBYZwJmSU_4core4task4poll4PollINtNtB1u_6result6ResultuNtNtCshJL4bhSyurA_6cutile5error5ErrorEENCNCINvMs8_B6_NtB6_9CoreGuard8block_onNCNvCsijx5Sap2q7S_8math_gpu11run_pngtest0E00EB3J_ [0x317917] in math_gpu
+=========         Host Frame: _RINvMs2_NtNtCs8ZKwes1zzDd_3std6thread5localINtB6_8LocalKeyNtNtNtCscEetn35JxjH_5tokio7runtime7context7ContextE4withNCINvBW_13set_schedulerTINtNtCsgFX3jaOk65H_5alloc5boxed3BoxNtNtNtBY_9scheduler14current_thread4CoreEINtNtCskADBYZwJmSU_4core6option6OptionINtNtB3v_6result6ResultuNtNtCshJL4bhSyurA_6cutile5error5ErrorEEENCINvMs8_B2N_NtB2N_9CoreGuard5enterNCINvB59_8block_onNCNvCsijx5Sap2q7S_8math_gpu11run_pngtest0E0B3q_E0E0B2b_EB5Z_ [0x3c370c] in math_gpu
+=========         Host Frame: _RINvMs8_NtNtNtCscEetn35JxjH_5tokio7runtime9scheduler14current_threadNtB6_9CoreGuard8block_onNCNvCsijx5Sap2q7S_8math_gpu11run_pngtest0EB1w_ [0x317f30] in math_gpu
+=========         Host Frame: _RINvNtNtNtCscEetn35JxjH_5tokio7runtime7context7runtime13enter_runtimeNCINvMNtNtB6_9scheduler14current_threadNtB1b_13CurrentThread8block_onNCNvCsijx5Sap2q7S_8math_gpu11run_pngtest0E0INtNtCskADBYZwJmSU_4core6result6ResultuNtNtCshJL4bhSyurA_6cutile5error5ErrorEEB2g_ [0x3ab654] in math_gpu
+=========         Host Frame: _RINvMNtNtCscEetn35JxjH_5tokio7runtime7runtimeNtB3_7Runtime8block_onNCNvCsijx5Sap2q7S_8math_gpu11run_pngtest0EB17_ [0x3d343b] in math_gpu
+=========         Host Frame: _RNvCsijx5Sap2q7S_8math_gpu4main [0x39d8db] in math_gpu
+=========         Host Frame: _RINvNtNtCs8ZKwes1zzDd_3std3sys9backtrace28___rust_begin_short_backtraceFEINtNtCskADBYZwJmSU_4core6result6ResultuNtNtCshJL4bhSyurA_6cutile5error5ErrorEB19_ECsijx5Sap2q7S_8math_gpu [0x3c91d5] in math_gpu
+=========         Host Frame: _RNCINvNtCs8ZKwes1zzDd_3std2rt10lang_startINtNtCskADBYZwJmSU_4core6result6ResultuNtNtCshJL4bhSyurA_6cutile5error5ErrorEE0Csijx5Sap2q7S_8math_gpu.llvm.16370493296697994103 [0x3be6f4] in math_gpu
+=========         Host Frame: _RNvNtCs8ZKwes1zzDd_3std2rt19lang_start_internal [0xbc6838] in math_gpu
+=========         Host Frame: main [0x3a12c4] in math_gpu
+========= 
+========= CUDA API Error: Sticky error detected
+=========     Saved host backtrace up to driver entry point at error
+=========         Host Frame: cuStreamIsCapturing [0x3a108f] in libcuda.so.1
+=========         Host Frame: _RNvXs4_NtCsg6gcUelBlvB_10cuda_async10submissionNtB5_10SubmissionNtNtNtCskADBYZwJmSU_4core3ops4drop4Drop4drop [0xb5fc76] in math_gpu
+=========         Host Frame: _RNvMsn_NtCsgFX3jaOk65H_5alloc4syncINtB5_3ArcNtNtCsg6gcUelBlvB_10cuda_async10submission10SubmissionE9drop_slowBK_ [0xb54c08] in math_gpu
+=========         Host Frame: _RINvNtCskADBYZwJmSU_4core3ptr9drop_glueINtNtCsg6gcUelBlvB_10cuda_async13device_future12DeviceFutureuNtNtBG_6launch17AsyncKernelLaunchEECsijx5Sap2q7S_8math_gpu [0x3195d2] in math_gpu
+=========         Host Frame: _RNCNvCsijx5Sap2q7S_8math_gpu11run_pngtest0B3_.llvm.6604491666484025085 [0x332e15] in math_gpu
+=========         Host Frame: _RINvMs1_NtNtNtCscEetn35JxjH_5tokio7runtime9scheduler14current_threadNtB6_7Context5enterINtNtNtCskADBYZwJmSU_4core4task4poll4PollINtNtB1u_6result6ResultuNtNtCshJL4bhSyurA_6cutile5error5ErrorEENCNCINvMs8_B6_NtB6_9CoreGuard8block_onNCNvCsijx5Sap2q7S_8math_gpu11run_pngtest0E00EB3J_ [0x317917] in math_gpu
+=========         Host Frame: _RINvMs2_NtNtCs8ZKwes1zzDd_3std6thread5localINtB6_8LocalKeyNtNtNtCscEetn35JxjH_5tokio7runtime7context7ContextE4withNCINvBW_13set_schedulerTINtNtCsgFX3jaOk65H_5alloc5boxed3BoxNtNtNtBY_9scheduler14current_thread4CoreEINtNtCskADBYZwJmSU_4core6option6OptionINtNtB3v_6result6ResultuNtNtCshJL4bhSyurA_6cutile5error5ErrorEEENCINvMs8_B2N_NtB2N_9CoreGuard5enterNCINvB59_8block_onNCNvCsijx5Sap2q7S_8math_gpu11run_pngtest0E0B3q_E0E0B2b_EB5Z_ [0x3c370c] in math_gpu
+=========         Host Frame: _RINvMs8_NtNtNtCscEetn35JxjH_5tokio7runtime9scheduler14current_threadNtB6_9CoreGuard8block_onNCNvCsijx5Sap2q7S_8math_gpu11run_pngtest0EB1w_ [0x317f30] in math_gpu
+=========         Host Frame: _RINvNtNtNtCscEetn35JxjH_5tokio7runtime7context7runtime13enter_runtimeNCINvMNtNtB6_9scheduler14current_threadNtB1b_13CurrentThread8block_onNCNvCsijx5Sap2q7S_8math_gpu11run_pngtest0E0INtNtCskADBYZwJmSU_4core6result6ResultuNtNtCshJL4bhSyurA_6cutile5error5ErrorEEB2g_ [0x3ab654] in math_gpu
+=========         Host Frame: _RINvMNtNtCscEetn35JxjH_5tokio7runtime7runtimeNtB3_7Runtime8block_onNCNvCsijx5Sap2q7S_8math_gpu11run_pngtest0EB17_ [0x3d343b] in math_gpu
+=========         Host Frame: _RNvCsijx5Sap2q7S_8math_gpu4main [0x39d8db] in math_gpu
+=========         Host Frame: _RINvNtNtCs8ZKwes1zzDd_3std3sys9backtrace28___rust_begin_short_backtraceFEINtNtCskADBYZwJmSU_4core6result6ResultuNtNtCshJL4bhSyurA_6cutile5error5ErrorEB19_ECsijx5Sap2q7S_8math_gpu [0x3c91d5] in math_gpu
+=========         Host Frame: _RNCINvNtCs8ZKwes1zzDd_3std2rt10lang_startINtNtCskADBYZwJmSU_4core6result6ResultuNtNtCshJL4bhSyurA_6cutile5error5ErrorEE0Csijx5Sap2q7S_8math_gpu.llvm.16370493296697994103 [0x3be6f4] in math_gpu
+=========         Host Frame: _RNvNtCs8ZKwes1zzDd_3std2rt19lang_start_internal [0xbc6838] in math_gpu
+=========         Host Frame: main [0x3a12c4] in math_gpu
+========= 
+========= Program hit CUDA_ERROR_LAUNCH_FAILED (error 719) due to "unspecified launch failure" on CUDA API call to cuStreamIsCapturing.
+=========     Saved host backtrace up to driver entry point at error
+=========         Host Frame: _RNvXs4_NtCsg6gcUelBlvB_10cuda_async10submissionNtB5_10SubmissionNtNtNtCskADBYZwJmSU_4core3ops4drop4Drop4drop [0xb5fc76] in math_gpu
+=========         Host Frame: _RNvMsn_NtCsgFX3jaOk65H_5alloc4syncINtB5_3ArcNtNtCsg6gcUelBlvB_10cuda_async10submission10SubmissionE9drop_slowBK_ [0xb54c08] in math_gpu
+=========         Host Frame: _RINvNtCskADBYZwJmSU_4core3ptr9drop_glueINtNtCsg6gcUelBlvB_10cuda_async13device_future12DeviceFutureuNtNtBG_6launch17AsyncKernelLaunchEECsijx5Sap2q7S_8math_gpu [0x3195d2] in math_gpu
+=========         Host Frame: _RNCNvCsijx5Sap2q7S_8math_gpu11run_pngtest0B3_.llvm.6604491666484025085 [0x332e15] in math_gpu
+=========         Host Frame: _RINvMs1_NtNtNtCscEetn35JxjH_5tokio7runtime9scheduler14current_threadNtB6_7Context5enterINtNtNtCskADBYZwJmSU_4core4task4poll4PollINtNtB1u_6result6ResultuNtNtCshJL4bhSyurA_6cutile5error5ErrorEENCNCINvMs8_B6_NtB6_9CoreGuard8block_onNCNvCsijx5Sap2q7S_8math_gpu11run_pngtest0E00EB3J_ [0x317917] in math_gpu
+=========         Host Frame: _RINvMs2_NtNtCs8ZKwes1zzDd_3std6thread5localINtB6_8LocalKeyNtNtNtCscEetn35JxjH_5tokio7runtime7context7ContextE4withNCINvBW_13set_schedulerTINtNtCsgFX3jaOk65H_5alloc5boxed3BoxNtNtNtBY_9scheduler14current_thread4CoreEINtNtCskADBYZwJmSU_4core6option6OptionINtNtB3v_6result6ResultuNtNtCshJL4bhSyurA_6cutile5error5ErrorEEENCINvMs8_B2N_NtB2N_9CoreGuard5enterNCINvB59_8block_onNCNvCsijx5Sap2q7S_8math_gpu11run_pngtest0E0B3q_E0E0B2b_EB5Z_ [0x3c370c] in math_gpu
+=========         Host Frame: _RINvMs8_NtNtNtCscEetn35JxjH_5tokio7runtime9scheduler14current_threadNtB6_9CoreGuard8block_onNCNvCsijx5Sap2q7S_8math_gpu11run_pngtest0EB1w_ [0x317f30] in math_gpu
+=========         Host Frame: _RINvNtNtNtCscEetn35JxjH_5tokio7runtime7context7runtime13enter_runtimeNCINvMNtNtB6_9scheduler14current_threadNtB1b_13CurrentThread8block_onNCNvCsijx5Sap2q7S_8math_gpu11run_pngtest0E0INtNtCskADBYZwJmSU_4core6result6ResultuNtNtCshJL4bhSyurA_6cutile5error5ErrorEEB2g_ [0x3ab654] in math_gpu
+=========         Host Frame: _RINvMNtNtCscEetn35JxjH_5tokio7runtime7runtimeNtB3_7Runtime8block_onNCNvCsijx5Sap2q7S_8math_gpu11run_pngtest0EB17_ [0x3d343b] in math_gpu
+=========         Host Frame: _RNvCsijx5Sap2q7S_8math_gpu4main [0x39d8db] in math_gpu
+=========         Host Frame: _RINvNtNtCs8ZKwes1zzDd_3std3sys9backtrace28___rust_begin_short_backtraceFEINtNtCskADBYZwJmSU_4core6result6ResultuNtNtCshJL4bhSyurA_6cutile5error5ErrorEB19_ECsijx5Sap2q7S_8math_gpu [0x3c91d5] in math_gpu
+=========         Host Frame: _RNCINvNtCs8ZKwes1zzDd_3std2rt10lang_startINtNtCskADBYZwJmSU_4core6result6ResultuNtNtCshJL4bhSyurA_6cutile5error5ErrorEE0Csijx5Sap2q7S_8math_gpu.llvm.16370493296697994103 [0x3be6f4] in math_gpu
+=========         Host Frame: _RNvNtCs8ZKwes1zzDd_3std2rt19lang_start_internal [0xbc6838] in math_gpu
+=========         Host Frame: main [0x3a12c4] in math_gpu
+========= 
+Error: error: CUDA driver error: DriverError(719, "unspecified launch failure")
+========= CUDA API Error: Sticky error detected
+=========     Saved host backtrace up to driver entry point at error
+=========         Host Frame: cuStreamGetPriority [0x39e51f] in libcuda.so.1
+=========         Host Frame: _RNvMNtCsbAVfGkb3etb_9cuda_core6streamNtNtB4_7runtime6Stream8priority [0xb66c47] in math_gpu
+=========         Host Frame: _RNvXsn_NtCsbAVfGkb3etb_9cuda_core7runtimeNtB5_6StreamNtNtNtCskADBYZwJmSU_4core3ops4drop4Drop4drop [0xb689a8] in math_gpu
+=========         Host Frame: _RNvMsn_NtCsgFX3jaOk65H_5alloc4syncINtB5_3ArcNtNtCsbAVfGkb3etb_9cuda_core7runtime6StreamE9drop_slowBK_ [0xb6d684] in math_gpu
+=========         Host Frame: _RINvNtCskADBYZwJmSU_4core3ptr9drop_glueTjNtNtCsg6gcUelBlvB_10cuda_async14device_context18AsyncDeviceContextEEBH_.llvm.9087856002617631747 [0xb646aa] in math_gpu
+=========         Host Frame: _RINvNtNtNtNtCs8ZKwes1zzDd_3std3sys12thread_local6native5eager7destroyNtNtCsg6gcUelBlvB_10cuda_async14device_context19AsyncDeviceContextsEB19_.llvm.1156503769082929506 [0xb5b676] in math_gpu
+=========         Host Frame: __call_tls_dtors [0x4772e] in libc.so.6
+=========         Host Frame:  [0x47b69] in libc.so.6
+=========         Host Frame: exit [0x47bbd] in libc.so.6
+=========         Host Frame:  [0x2a1d0] in libc.so.6
+=========         Host Frame: __libc_start_main [0x2a28a] in libc.so.6
+=========         Host Frame: _start [0x3174d4] in math_gpu
+========= 
+========= Program hit CUDA_ERROR_LAUNCH_FAILED (error 719) due to "unspecified launch failure" on CUDA API call to cuStreamGetPriority.
+=========     Saved host backtrace up to driver entry point at error
+=========         Host Frame: _RNvMNtCsbAVfGkb3etb_9cuda_core6streamNtNtB4_7runtime6Stream8priority [0xb66c47] in math_gpu
+=========         Host Frame: _RNvXsn_NtCsbAVfGkb3etb_9cuda_core7runtimeNtB5_6StreamNtNtNtCskADBYZwJmSU_4core3ops4drop4Drop4drop [0xb689a8] in math_gpu
+=========         Host Frame: _RNvMsn_NtCsgFX3jaOk65H_5alloc4syncINtB5_3ArcNtNtCsbAVfGkb3etb_9cuda_core7runtime6StreamE9drop_slowBK_ [0xb6d684] in math_gpu
+=========         Host Frame: _RINvNtCskADBYZwJmSU_4core3ptr9drop_glueTjNtNtCsg6gcUelBlvB_10cuda_async14device_context18AsyncDeviceContextEEBH_.llvm.9087856002617631747 [0xb646aa] in math_gpu
+=========         Host Frame: _RINvNtNtNtNtCs8ZKwes1zzDd_3std3sys12thread_local6native5eager7destroyNtNtCsg6gcUelBlvB_10cuda_async14device_context19AsyncDeviceContextsEB19_.llvm.1156503769082929506 [0xb5b676] in math_gpu
+=========         Host Frame: __call_tls_dtors [0x4772e] in libc.so.6
+=========         Host Frame:  [0x47b69] in libc.so.6
+=========         Host Frame: exit [0x47bbd] in libc.so.6
+=========         Host Frame:  [0x2a1d0] in libc.so.6
+=========         Host Frame: __libc_start_main [0x2a28a] in libc.so.6
+=========         Host Frame: _start [0x3174d4] in math_gpu
+========= 
+========= CUDA API Error: Sticky error detected
+=========     Saved host backtrace up to driver entry point at error
+=========         Host Frame: cuStreamQuery [0x39ee4f] in libcuda.so.1
+=========         Host Frame: _RNvXsn_NtCsbAVfGkb3etb_9cuda_core7runtimeNtB5_6StreamNtNtNtCskADBYZwJmSU_4core3ops4drop4Drop4drop [0xb68a63] in math_gpu
+=========         Host Frame: _RNvMsn_NtCsgFX3jaOk65H_5alloc4syncINtB5_3ArcNtNtCsbAVfGkb3etb_9cuda_core7runtime6StreamE9drop_slowBK_ [0xb6d684] in math_gpu
+=========         Host Frame: _RINvNtCskADBYZwJmSU_4core3ptr9drop_glueTjNtNtCsg6gcUelBlvB_10cuda_async14device_context18AsyncDeviceContextEEBH_.llvm.9087856002617631747 [0xb646aa] in math_gpu
+=========         Host Frame: _RINvNtNtNtNtCs8ZKwes1zzDd_3std3sys12thread_local6native5eager7destroyNtNtCsg6gcUelBlvB_10cuda_async14device_context19AsyncDeviceContextsEB19_.llvm.1156503769082929506 [0xb5b676] in math_gpu
+=========         Host Frame: __call_tls_dtors [0x4772e] in libc.so.6
+=========         Host Frame:  [0x47b69] in libc.so.6
+=========         Host Frame: exit [0x47bbd] in libc.so.6
+=========         Host Frame:  [0x2a1d0] in libc.so.6
+=========         Host Frame: __libc_start_main [0x2a28a] in libc.so.6
+=========         Host Frame: _start [0x3174d4] in math_gpu
+========= 
+========= Program hit CUDA_ERROR_LAUNCH_FAILED (error 719) due to "unspecified launch failure" on CUDA API call to cuStreamQuery.
+=========     Saved host backtrace up to driver entry point at error
+=========         Host Frame: _RNvXsn_NtCsbAVfGkb3etb_9cuda_core7runtimeNtB5_6StreamNtNtNtCskADBYZwJmSU_4core3ops4drop4Drop4drop [0xb68a63] in math_gpu
+=========         Host Frame: _RNvMsn_NtCsgFX3jaOk65H_5alloc4syncINtB5_3ArcNtNtCsbAVfGkb3etb_9cuda_core7runtime6StreamE9drop_slowBK_ [0xb6d684] in math_gpu
+=========         Host Frame: _RINvNtCskADBYZwJmSU_4core3ptr9drop_glueTjNtNtCsg6gcUelBlvB_10cuda_async14device_context18AsyncDeviceContextEEBH_.llvm.9087856002617631747 [0xb646aa] in math_gpu
+=========         Host Frame: _RINvNtNtNtNtCs8ZKwes1zzDd_3std3sys12thread_local6native5eager7destroyNtNtCsg6gcUelBlvB_10cuda_async14device_context19AsyncDeviceContextsEB19_.llvm.1156503769082929506 [0xb5b676] in math_gpu
+=========         Host Frame: __call_tls_dtors [0x4772e] in libc.so.6
+=========         Host Frame:  [0x47b69] in libc.so.6
+=========         Host Frame: exit [0x47bbd] in libc.so.6
+=========         Host Frame:  [0x2a1d0] in libc.so.6
+=========         Host Frame: __libc_start_main [0x2a28a] in libc.so.6
+=========         Host Frame: _start [0x3174d4] in math_gpu
+========= 
+========= CUDA API Error: Sticky error detected
+=========     Saved host backtrace up to driver entry point at error
+=========         Host Frame: cuMemFreeAsync [0x3a26df] in libcuda.so.1
+=========         Host Frame: _RNSNvYNCNvXs_NtCsbAVfGkb3etb_9cuda_core10allocationNtBb_10AllocationNtNtNtCskADBYZwJmSU_4core3ops4drop4Drop4drop0INtNtB18_8function6FnOnceuE9call_once6vtableBd_.llvm.13798602608858093329 [0xb6ff20] in math_gpu
+=========         Host Frame: _RINvNtNtCs8ZKwes1zzDd_3std3sys9backtrace28___rust_begin_short_backtraceNCNCNvNtCsbAVfGkb3etb_9cuda_core10completion7enqueue00uEB1f_ [0xb6c7d1] in math_gpu
+=========         Host Frame: _RNSNvYNCINvNtNtCs8ZKwes1zzDd_3std6thread9lifecycle15spawn_uncheckedNCNCNvNtCsbAVfGkb3etb_9cuda_core10completion7enqueue00uEs_0INtNtNtCskADBYZwJmSU_4core3ops8function6FnOnceuE9call_once6vtableB1b_ [0xb7161c] in math_gpu
+=========         Host Frame: _RNvNvMs0_NtNtNtCs8ZKwes1zzDd_3std3sys6thread4unixNtB7_6Thread3new12thread_start [0xbcf458] in math_gpu
+=========         Host Frame:  [0x9c873] in libc.so.6
+=========         Host Frame: __clone [0x129903] in libc.so.6
+========= 
+========= Program hit CUDA_ERROR_LAUNCH_FAILED (error 719) due to "unspecified launch failure" on CUDA API call to cuMemFreeAsync.
+=========     Saved host backtrace up to driver entry point at error
+=========         Host Frame: _RNSNvYNCNvXs_NtCsbAVfGkb3etb_9cuda_core10allocationNtBb_10AllocationNtNtNtCskADBYZwJmSU_4core3ops4drop4Drop4drop0INtNtB18_8function6FnOnceuE9call_once6vtableBd_.llvm.13798602608858093329 [0xb6ff20] in math_gpu
+=========         Host Frame: _RINvNtNtCs8ZKwes1zzDd_3std3sys9backtrace28___rust_begin_short_backtraceNCNCNvNtCsbAVfGkb3etb_9cuda_core10completion7enqueue00uEB1f_ [0xb6c7d1] in math_gpu
+=========         Host Frame: _RNSNvYNCINvNtNtCs8ZKwes1zzDd_3std6thread9lifecycle15spawn_uncheckedNCNCNvNtCsbAVfGkb3etb_9cuda_core10completion7enqueue00uEs_0INtNtNtCskADBYZwJmSU_4core3ops8function6FnOnceuE9call_once6vtableB1b_ [0xb7161c] in math_gpu
+=========         Host Frame: _RNvNvMs0_NtNtNtCs8ZKwes1zzDd_3std3sys6thread4unixNtB7_6Thread3new12thread_start [0xbcf458] in math_gpu
+=========         Host Frame:  [0x9c873] in libc.so.6
+=========         Host Frame: __clone [0x129903] in libc.so.6
+========= 
+========= Target application returned an error
+========= ERROR SUMMARY: 36 errors

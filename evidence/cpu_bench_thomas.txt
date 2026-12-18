@@ -1,0 +1,20 @@
+# CPU bench (4-core agent container), input: Thomas poster RGB 4961x7016
+## QUICK=1 CFG=0:3,0:8 chunk 61440
+4961x7016, raw stream 104.4 MB, 4 threads
+png crate Fastest (fdeflate, 1 thr)      247 ms    31.23 MB  (29.9%)  pixels identical
+png crate Fast (fdeflate, 1 thr)        277 ms    30.66 MB  (29.4%)  pixels identical
+  filter rows (rayon)                   125 ms
+filter + flate2 L6 bands (rayon)        944 ms    23.70 MB  (22.7%)  pixels identical
+ours 60K+0K, chain 0 min 3              391 ms    24.33 MB  (23.3%)  pixels identical
+ours 60K+0K, chain 0 min 8              377 ms    22.11 MB  (21.2%)  pixels identical
+## FILTERS=1 (60 KiB sections, runs >= 8, pix 3; exact sizes)
+4961x7016, raw stream 104.4 MB, 4 threads
+filter: None (28 ms)                    258 ms    39.06 MB  (37.4%)  pixels identical
+filter: Sub (30 ms)                     262 ms    22.71 MB  (21.7%)  pixels identical
+filter: Up (29 ms)                      282 ms    22.81 MB  (21.8%)  pixels identical
+filter: Average (33 ms)                 285 ms    21.95 MB  (21.0%)  pixels identical
+filter: Paeth (52 ms)                   312 ms    23.27 MB  (22.3%)  pixels identical
+filter: min |residual| (libpng) (121 ms)      370 ms    22.11 MB  (21.2%)  pixels identical
+  entropy bound: per-60K-section tables 20.19 MB, one global table 20.93 MB
+filter: min est. bits (115 ms)          359 ms    21.81 MB  (20.9%)  pixels identical
+filter: min est. bits, 2 iterations (348 ms)      604 ms    21.72 MB  (20.8%)  pixels identical

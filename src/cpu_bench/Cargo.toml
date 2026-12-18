@@ -1,0 +1,15 @@
+[package]
+name = "gpu-png-cpu-bench"
+version = "0.1.0"
+edition = "2024"
+# CPU-only harness for the shared encoder core (../pngenc.rs, ../pngenc_host.rs): runs the same
+# filter and chunked-deflate code the GPU kernels use, decodes every output and checks pixels.
+
+[dependencies]
+rayon = "1.10"
+png = "0.18"
+flate2 = { version = "1", default-features = false, features = ["zlib-rs"] }
+crc32fast = "1"
+
+[profile.release]
+opt-level = 3

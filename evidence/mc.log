@@ -1,0 +1,108 @@
+=== memcheck, stream-ordered tracking off, all encoders, RGB + RGBA
+exit 0: [pngtest] png crate decode: 924 identical, 0 failed (154 images x 6 encoder configs) ========= ERROR SUMMARY: 0 errors 
+=== memcheck, stream-ordered tracking on, continue past errors: reports per kernel
+[pngtest] bad metadata: bad 25, total 0 vs 0
+[pngtest] FAIL /content/pt_san/p00_257x259_c3_lz8k_c8.png
+[pngtest] bad metadata: bad 196, total 0 vs 0
+[pngtest] FAIL /content/pt_san/p00_257x259_c3_lz1k_c32_p1k_m6.png
+[pngtest] bad metadata: bad 25, total 0 vs 0
+[pngtest] FAIL /content/pt_san/p01_257x259_c3_lz8k_c8.png
+[pngtest] bad metadata: bad 196, total 0 vs 0
+[pngtest] FAIL /content/pt_san/p01_257x259_c3_lz1k_c32_p1k_m6.png
+[pngtest] bad metadata: bad 25, total 0 vs 0
+[pngtest] FAIL /content/pt_san/p02_257x259_c3_lz8k_c8.png
+[pngtest] bad metadata: bad 196, total 0 vs 0
+[pngtest] FAIL /content/pt_san/p02_257x259_c3_lz1k_c32_p1k_m6.png
+[pngtest] bad metadata: bad 25, total 0 vs 0
+[pngtest] FAIL /content/pt_san/p03_257x259_c3_lz8k_c8.png
+[pngtest] bad metadata: bad 196, total 0 vs 0
+[pngtest] FAIL /content/pt_san/p03_257x259_c3_lz1k_c32_p1k_m6.png
+[pngtest] bad metadata: bad 25, total 0 vs 0
+[pngtest] FAIL /content/pt_san/p04_257x259_c3_lz8k_c8.png
+[pngtest] bad metadata: bad 196, total 0 vs 0
+[pngtest] FAIL /content/pt_san/p04_257x259_c3_lz1k_c32_p1k_m6.png
+[pngtest] bad metadata: bad 25, total 0 vs 0
+[pngtest] FAIL /content/pt_san/p05_257x259_c3_lz8k_c8.png
+[pngtest] bad metadata: bad 196, total 0 vs 0
+[pngtest] FAIL /content/pt_san/p05_257x259_c3_lz1k_c32_p1k_m6.png
+[pngtest] bad metadata: bad 25, total 0 vs 0
+[pngtest] FAIL /content/pt_san/p06_257x259_c3_lz8k_c8.png
+[pngtest] bad metadata: bad 196, total 0 vs 0
+[pngtest] FAIL /content/pt_san/p06_257x259_c3_lz1k_c32_p1k_m6.png
+[pngtest] bad metadata: bad 25, total 0 vs 0
+[pngtest] FAIL /content/pt_san/p07_257x259_c3_lz8k_c8.png
+[pngtest] bad metadata: bad 196, total 0 vs 0
+[pngtest] FAIL /content/pt_san/p07_257x259_c3_lz1k_c32_p1k_m6.png
+[pngtest] bad metadata: bad 25, total 0 vs 0
+[pngtest] FAIL /content/pt_san/p08_257x259_c3_lz8k_c8.png
+[pngtest] bad metadata: bad 196, total 0 vs 0
+[pngtest] FAIL /content/pt_san/p08_257x259_c3_lz1k_c32_p1k_m6.png
+[pngtest] bad metadata: bad 25, total 0 vs 0
+[pngtest] FAIL /content/pt_san/p09_257x259_c3_lz8k_c8.png
+[pngtest] bad metadata: bad 196, total 0 vs 0
+[pngtest] FAIL /content/pt_san/p09_257x259_c3_lz1k_c32_p1k_m6.png
+[pngtest] bad metadata: bad 25, total 0 vs 0
+[pngtest] FAIL /content/pt_san/p10_257x259_c3_lz8k_c8.png
+[pngtest] bad metadata: bad 196, total 0 vs 0
+[pngtest] FAIL /content/pt_san/p10_257x259_c3_lz1k_c32_p1k_m6.png
+[pngtest] FAIL filter mismatch /content/pt_san/p00_257x259_c4
+[pngtest] bad metadata: bad 33, total 0 vs 0
+[pngtest] FAIL /content/pt_san/p00_257x259_c4_lz8k_c8.png
+[pngtest] bad metadata: bad 261, total 0 vs 0
+[pngtest] FAIL /content/pt_san/p00_257x259_c4_lz1k_c32_p1k_m6.png
+[pngtest] FAIL filter mismatch /content/pt_san/p01_257x259_c4
+[pngtest] bad metadata: bad 33, total 0 vs 0
+[pngtest] FAIL /content/pt_san/p01_257x259_c4_lz8k_c8.png
+[pngtest] bad metadata: bad 261, total 0 vs 0
+[pngtest] FAIL /content/pt_san/p01_257x259_c4_lz1k_c32_p1k_m6.png
+[pngtest] FAIL filter mismatch /content/pt_san/p02_257x259_c4
+[pngtest] bad metadata: bad 33, total 0 vs 0
+[pngtest] FAIL /content/pt_san/p02_257x259_c4_lz8k_c8.png
+[pngtest] bad metadata: bad 261, total 0 vs 0
+[pngtest] FAIL /content/pt_san/p02_257x259_c4_lz1k_c32_p1k_m6.png
+[pngtest] FAIL filter mismatch /content/pt_san/p03_257x259_c4
+[pngtest] bad metadata: bad 33, total 0 vs 0
+[pngtest] FAIL /content/pt_san/p03_257x259_c4_lz8k_c8.png
+[pngtest] bad metadata: bad 261, total 0 vs 0
+[pngtest] FAIL /content/pt_san/p03_257x259_c4_lz1k_c32_p1k_m6.png
+[pngtest] FAIL filter mismatch /content/pt_san/p04_257x259_c4
+[pngtest] bad metadata: bad 33, total 0 vs 0
+[pngtest] FAIL /content/pt_san/p04_257x259_c4_lz8k_c8.png
+[pngtest] bad metadata: bad 261, total 0 vs 0
+[pngtest] FAIL /content/pt_san/p04_257x259_c4_lz1k_c32_p1k_m6.png
+[pngtest] FAIL filter mismatch /content/pt_san/p05_257x259_c4
+[pngtest] bad metadata: bad 33, total 0 vs 0
+[pngtest] FAIL /content/pt_san/p05_257x259_c4_lz8k_c8.png
+[pngtest] bad metadata: bad 261, total 0 vs 0
+[pngtest] FAIL /content/pt_san/p05_257x259_c4_lz1k_c32_p1k_m6.png
+[pngtest] FAIL filter mismatch /content/pt_san/p06_257x259_c4
+[pngtest] bad metadata: bad 33, total 0 vs 0
+[pngtest] FAIL /content/pt_san/p06_257x259_c4_lz8k_c8.png
+[pngtest] bad metadata: bad 261, total 0 vs 0
+[pngtest] FAIL /content/pt_san/p06_257x259_c4_lz1k_c32_p1k_m6.png
+[pngtest] FAIL filter mismatch /content/pt_san/p07_257x259_c4
+[pngtest] bad metadata: bad 33, total 0 vs 0
+[pngtest] FAIL /content/pt_san/p07_257x259_c4_lz8k_c8.png
+[pngtest] bad metadata: bad 261, total 0 vs 0
+[pngtest] FAIL /content/pt_san/p07_257x259_c4_lz1k_c32_p1k_m6.png
+[pngtest] FAIL filter mismatch /content/pt_san/p08_257x259_c4
+[pngtest] bad metadata: bad 33, total 0 vs 0
+[pngtest] FAIL /content/pt_san/p08_257x259_c4_lz8k_c8.png
+[pngtest] bad metadata: bad 261, total 0 vs 0
+[pngtest] FAIL /content/pt_san/p08_257x259_c4_lz1k_c32_p1k_m6.png
+[pngtest] FAIL filter mismatch /content/pt_san/p09_257x259_c4
+[pngtest] bad metadata: bad 33, total 0 vs 0
+[pngtest] FAIL /content/pt_san/p09_257x259_c4_lz8k_c8.png
+[pngtest] bad metadata: bad 261, total 0 vs 0
+[pngtest] FAIL /content/pt_san/p09_257x259_c4_lz1k_c32_p1k_m6.png
+[pngtest] FAIL filter mismatch /content/pt_san/p10_257x259_c4
+[pngtest] bad metadata: bad 33, total 0 vs 0
+[pngtest] FAIL /content/pt_san/p10_257x259_c4_lz8k_c8.png
+[pngtest] bad metadata: bad 261, total 0 vs 0
+[pngtest] FAIL /content/pt_san/p10_257x259_c4_lz1k_c32_p1k_m6.png
+[pngtest] png crate decode: 880 identical, 55 failed (154 images x 6 encoder configs)
+========= ERROR SUMMARY: 8503 errors
+   5665 =========     at png_deflate
+   2838 =========     at png_filter
+   8503 =========     Access to X is potentially made before memory is allocated
+=== DONE

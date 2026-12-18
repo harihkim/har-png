@@ -1,0 +1,4 @@
+target/
+*.png
+!evidence/*.png
+__pycache__/
