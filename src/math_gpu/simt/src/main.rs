@@ -346,6 +346,10 @@ mod kernels {
     ///   3. each thread counts its bits; an exclusive scan gives every thread its bit offset
     ///   4. all threads write their bits at once (atomic OR on the shared boundary words)
     /// Falls back to a stored block if that is smaller. Output/meta as `png_deflate`.
+    /// Batches: launch a grid of k * ceil(total / chunk) blocks over k filtered images stored
+    /// back to back (`total` bytes each) to compress them in one launch; slot and meta index are
+    /// the block index, so image j's sections are blocks j*nch .. (j+1)*nch. The bytes are
+    /// identical to k separate launches (a grid of exactly nch blocks is the single-image case).
     #[kernel]
     pub unsafe fn png_deflate_coop(total: u32, chunk: u32, min_run: u32, pix: u32, raw: *const u8,
                                    out: *mut u8, meta: *mut u32) {
@@ -367,9 +371,13 @@ mod kernels {
         let c = thread::blockIdx_x() as usize;
         let t = thread::threadIdx_x() as usize;
         let ch = chunk as usize;
-        let start = c * ch;
+        // batches: a grid of k * ceil(total / chunk) blocks compresses k images whose filtered
+        // streams (`total` bytes each) lie back to back in `raw`; chunks never span two images
+        let nper = (total as usize + ch - 1) / ch;
+        let img = c / nper;
+        let start = (c % nper) * ch;
         let len = if total as usize - start < ch { total as usize - start } else { ch };
-        let src = raw.add(start);
+        let src = raw.add(img * total as usize + start);
         let dst = out.add(c * (ch + PE_SLACK));
         let seg = (len + PE_COOP - 1) / PE_COOP;
         let a = if t * seg < len { t * seg } else { len };

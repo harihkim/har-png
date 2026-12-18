@@ -122,6 +122,9 @@ A user-facing setting would also make sense:
 - **L7.** Try caching tokens in shared memory instead of parsing each slice three times.
 - Offer "Average filter only" (21.95 MB vs 21.81 MB on Thomas, no selection pass) as a faster
   mode.
+- **L8. Batch API for video.** `png_deflate_coop` already compresses k frames per launch (done,
+  see evidence/batch_overlay.log); the crate API should take a frame batch too, and batch
+  `png_offsets` / `png_gather` (one launch each over k images instead of k launches).
 
 ### Crate split (proposal)
 

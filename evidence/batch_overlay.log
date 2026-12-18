@@ -1,0 +1,80 @@
+# Batched png_deflate_coop on video frames (NVIDIA L4, driver 580.82.07, cuda-oxide).
+# Source frames: 9 clips, 2520 frames of 1920x1080 RGBA (8-bit, straight alpha) neon line-art
+# motion-graphics overlays rendered on the GPU; every frame is filtered with png_filter_rows (modes 5
+# then 6) into a batch buffer, then each batch of OV_PNG_BATCH frames is compressed with ONE
+# png_deflate_coop launch (grid = batch * nch, chunk 61440, min_run 8, pix 4), followed by
+# png_offsets + png_gather per frame. Each run's 2520 PNG files are compared (md5) with a set produced
+# by per-frame launches whose decoded pixels were checked against the renderer's raw RGBA:
+# 2520/2520 pixel-exact. "deflate" = the batch launch time divided by frames; "sizes+gather+download"
+# includes the device-to-host copy. The renderer itself (scene, caps, blur, text, pack) is not part
+# of har-png and is shown for context.
+=== OV_PNG_BATCH=1
+[overlay] lt_lissajous: 300 frames in 2.70 s | mean/frame: scene 0.39 (CPU), caps 1.34, blur 2.81, text 0.07, pack 0.90 ms
+[overlay-png] lt_lissajous: GPU PNG mean/frame (deflate batches of 1): filters 0.39, deflate 2.84, sizes+gather+download 0.25 ms (total 3.48 ms) | IDAT mean 146.8 KB
+[overlay] lt_lissajous_notext: 300 frames in 2.46 s | mean/frame: scene 0.04 (CPU), caps 1.32, blur 2.83, text 0.06, pack 0.90 ms
+[overlay-png] lt_lissajous_notext: GPU PNG mean/frame (deflate batches of 1): filters 0.39, deflate 2.41, sizes+gather+download 0.23 ms (total 3.04 ms) | IDAT mean 123.8 KB
+[overlay] title_spiro: 360 frames in 3.54 s | mean/frame: scene 0.49 (CPU), caps 1.57, blur 2.85, text 0.07, pack 0.90 ms
+[overlay-png] title_spiro: GPU PNG mean/frame (deflate batches of 1): filters 0.40, deflate 3.18, sizes+gather+download 0.37 ms (total 3.95 ms) | IDAT mean 452.8 KB
+[overlay] title_spiro_notext: 360 frames in 3.29 s | mean/frame: scene 0.21 (CPU), caps 1.46, blur 2.86, text 0.05, pack 0.90 ms
+[overlay-png] title_spiro_notext: GPU PNG mean/frame (deflate batches of 1): filters 0.40, deflate 2.95, sizes+gather+download 0.31 ms (total 3.66 ms) | IDAT mean 317.1 KB
+[overlay] bug_rose: 240 frames in 2.10 s | mean/frame: scene 0.20 (CPU), caps 1.33, blur 2.84, text 0.09, pack 0.90 ms
+[overlay-png] bug_rose: GPU PNG mean/frame (deflate batches of 1): filters 0.39, deflate 2.79, sizes+gather+download 0.21 ms (total 3.39 ms) | IDAT mean 63.8 KB
+[overlay] bug_rose_notext: 240 frames in 1.94 s | mean/frame: scene 0.08 (CPU), caps 1.31, blur 2.85, text 0.00, pack 0.90 ms
+[overlay-png] bug_rose_notext: GPU PNG mean/frame (deflate batches of 1): filters 0.40, deflate 2.37, sizes+gather+download 0.19 ms (total 2.95 ms) | IDAT mean 61.8 KB
+[overlay] wipe_flow: 120 frames in 1.21 s | mean/frame: scene 0.61 (CPU), caps 1.81, blur 2.87, text 0.00, pack 0.90 ms
+[overlay-png] wipe_flow: GPU PNG mean/frame (deflate batches of 1): filters 0.40, deflate 3.05, sizes+gather+download 0.48 ms (total 3.93 ms) | IDAT mean 828.7 KB
+[overlay] callout_harmonograph: 300 frames in 2.80 s | mean/frame: scene 0.61 (CPU), caps 1.53, blur 2.86, text 0.06, pack 0.90 ms
+[overlay-png] callout_harmonograph: GPU PNG mean/frame (deflate batches of 1): filters 0.40, deflate 2.73, sizes+gather+download 0.25 ms (total 3.38 ms) | IDAT mean 159.9 KB
+[overlay] callout_harmonograph_notext: 300 frames in 2.63 s | mean/frame: scene 0.33 (CPU), caps 1.53, blur 2.88, text 0.05, pack 0.91 ms
+[overlay-png] callout_harmonograph_notext: GPU PNG mean/frame (deflate batches of 1): filters 0.42, deflate 2.37, sizes+gather+download 0.27 ms (total 3.06 ms) | IDAT mean 147.6 KB
+[overlay-png] 2520 PNGs, 580.3 MB, writer (CRC-32 + chunks + disk on the CPU) busy 0.6 s
+[overlay] 9 clips, 2520 frames in 22.7 s
+=== B=1 process: 42.728 s wall, 35.011 s user, 8.561 s sys
+=== B=1: 2520 PNGs byte-identical to the verified set
+=== OV_PNG_BATCH=8
+[overlay] lt_lissajous: 300 frames in 2.20 s | mean/frame: scene 0.38 (CPU), caps 1.30, blur 2.91, text 0.07, pack 0.90 ms
+[overlay-png] lt_lissajous: GPU PNG mean/frame (deflate batches of 8): filters 0.42, deflate 1.13, sizes+gather+download 0.22 ms (total 1.77 ms) | IDAT mean 146.8 KB
+[overlay] lt_lissajous_notext: 300 frames in 2.08 s | mean/frame: scene 0.04 (CPU), caps 1.27, blur 3.06, text 0.05, pack 0.90 ms
+[overlay-png] lt_lissajous_notext: GPU PNG mean/frame (deflate batches of 8): filters 0.44, deflate 0.97, sizes+gather+download 0.21 ms (total 1.62 ms) | IDAT mean 123.8 KB
+[overlay] title_spiro: 360 frames in 2.88 s | mean/frame: scene 0.47 (CPU), caps 1.51, blur 2.96, text 0.07, pack 0.90 ms
+[overlay-png] title_spiro: GPU PNG mean/frame (deflate batches of 8): filters 0.43, deflate 1.27, sizes+gather+download 0.39 ms (total 2.09 ms) | IDAT mean 452.8 KB
+[overlay] title_spiro_notext: 360 frames in 2.72 s | mean/frame: scene 0.21 (CPU), caps 1.40, blur 3.01, text 0.04, pack 0.90 ms
+[overlay-png] title_spiro_notext: GPU PNG mean/frame (deflate batches of 8): filters 0.44, deflate 1.24, sizes+gather+download 0.31 ms (total 1.99 ms) | IDAT mean 317.1 KB
+[overlay] bug_rose: 240 frames in 1.69 s | mean/frame: scene 0.18 (CPU), caps 1.28, blur 3.05, text 0.09, pack 0.90 ms
+[overlay-png] bug_rose: GPU PNG mean/frame (deflate batches of 8): filters 0.44, deflate 0.95, sizes+gather+download 0.17 ms (total 1.56 ms) | IDAT mean 63.8 KB
+[overlay] bug_rose_notext: 240 frames in 1.64 s | mean/frame: scene 0.07 (CPU), caps 1.26, blur 3.10, text 0.00, pack 0.90 ms
+[overlay-png] bug_rose_notext: GPU PNG mean/frame (deflate batches of 8): filters 0.45, deflate 0.89, sizes+gather+download 0.17 ms (total 1.51 ms) | IDAT mean 61.8 KB
+[overlay] wipe_flow: 120 frames in 1.06 s | mean/frame: scene 0.57 (CPU), caps 1.72, blur 2.99, text 0.00, pack 0.90 ms
+[overlay-png] wipe_flow: GPU PNG mean/frame (deflate batches of 8): filters 0.43, deflate 1.72, sizes+gather+download 0.53 ms (total 2.67 ms) | IDAT mean 828.7 KB
+[overlay] callout_harmonograph: 300 frames in 2.29 s | mean/frame: scene 0.56 (CPU), caps 1.43, blur 2.98, text 0.05, pack 0.90 ms
+[overlay-png] callout_harmonograph: GPU PNG mean/frame (deflate batches of 8): filters 0.43, deflate 1.05, sizes+gather+download 0.22 ms (total 1.71 ms) | IDAT mean 159.9 KB
+[overlay] callout_harmonograph_notext: 300 frames in 2.19 s | mean/frame: scene 0.23 (CPU), caps 1.41, blur 3.07, text 0.04, pack 0.90 ms
+[overlay-png] callout_harmonograph_notext: GPU PNG mean/frame (deflate batches of 8): filters 0.45, deflate 0.99, sizes+gather+download 0.22 ms (total 1.66 ms) | IDAT mean 147.6 KB
+[overlay-png] 2520 PNGs, 580.3 MB, writer (CRC-32 + chunks + disk on the CPU) busy 0.5 s
+[overlay] 9 clips, 2520 frames in 18.8 s
+=== B=8 process: 36.855 s wall, 31.014 s user, 6.648 s sys
+=== B=8: 2520 PNGs byte-identical to the verified set
+=== OV_PNG_BATCH=16
+[overlay] lt_lissajous: 300 frames in 2.14 s | mean/frame: scene 0.37 (CPU), caps 1.31, blur 3.01, text 0.07, pack 0.90 ms
+[overlay-png] lt_lissajous: GPU PNG mean/frame (deflate batches of 16): filters 0.43, deflate 0.82, sizes+gather+download 0.23 ms (total 1.49 ms) | IDAT mean 146.8 KB
+[overlay] lt_lissajous_notext: 300 frames in 2.05 s | mean/frame: scene 0.04 (CPU), caps 1.29, blur 3.13, text 0.06, pack 0.90 ms
+[overlay-png] lt_lissajous_notext: GPU PNG mean/frame (deflate batches of 16): filters 0.46, deflate 0.72, sizes+gather+download 0.22 ms (total 1.40 ms) | IDAT mean 123.8 KB
+[overlay] title_spiro: 360 frames in 2.85 s | mean/frame: scene 0.49 (CPU), caps 1.53, blur 3.02, text 0.07, pack 0.90 ms
+[overlay-png] title_spiro: GPU PNG mean/frame (deflate batches of 16): filters 0.44, deflate 1.04, sizes+gather+download 0.41 ms (total 1.89 ms) | IDAT mean 452.8 KB
+[overlay] title_spiro_notext: 360 frames in 2.68 s | mean/frame: scene 0.21 (CPU), caps 1.42, blur 3.07, text 0.05, pack 0.90 ms
+[overlay-png] title_spiro_notext: GPU PNG mean/frame (deflate batches of 16): filters 0.46, deflate 1.03, sizes+gather+download 0.32 ms (total 1.80 ms) | IDAT mean 317.1 KB
+[overlay] bug_rose: 240 frames in 1.66 s | mean/frame: scene 0.19 (CPU), caps 1.30, blur 3.13, text 0.09, pack 0.90 ms
+[overlay-png] bug_rose: GPU PNG mean/frame (deflate batches of 16): filters 0.45, deflate 0.70, sizes+gather+download 0.17 ms (total 1.33 ms) | IDAT mean 63.8 KB
+[overlay] bug_rose_notext: 240 frames in 1.61 s | mean/frame: scene 0.08 (CPU), caps 1.28, blur 3.16, text 0.00, pack 0.90 ms
+[overlay-png] bug_rose_notext: GPU PNG mean/frame (deflate batches of 16): filters 0.46, deflate 0.67, sizes+gather+download 0.17 ms (total 1.30 ms) | IDAT mean 61.8 KB
+[overlay] wipe_flow: 120 frames in 1.05 s | mean/frame: scene 0.57 (CPU), caps 1.72, blur 3.01, text 0.00, pack 0.90 ms
+[overlay-png] wipe_flow: GPU PNG mean/frame (deflate batches of 16): filters 0.43, deflate 1.58, sizes+gather+download 0.54 ms (total 2.55 ms) | IDAT mean 828.7 KB
+[overlay] callout_harmonograph: 300 frames in 2.25 s | mean/frame: scene 0.58 (CPU), caps 1.45, blur 3.03, text 0.05, pack 0.90 ms
+[overlay-png] callout_harmonograph: GPU PNG mean/frame (deflate batches of 16): filters 0.44, deflate 0.82, sizes+gather+download 0.25 ms (total 1.50 ms) | IDAT mean 159.9 KB
+[overlay] callout_harmonograph_notext: 300 frames in 2.14 s | mean/frame: scene 0.24 (CPU), caps 1.42, blur 3.09, text 0.04, pack 0.90 ms
+[overlay-png] callout_harmonograph_notext: GPU PNG mean/frame (deflate batches of 16): filters 0.45, deflate 0.78, sizes+gather+download 0.23 ms (total 1.45 ms) | IDAT mean 147.6 KB
+[overlay-png] 2520 PNGs, 580.3 MB, writer (CRC-32 + chunks + disk on the CPU) busy 0.5 s
+[overlay] 9 clips, 2520 frames in 18.4 s
+=== B=16 process: 36.530 s wall, 30.962 s user, 6.403 s sys
+=== B=16: 2520 PNGs byte-identical to the verified set
+=== E2E2 DONE

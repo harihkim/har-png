@@ -138,6 +138,13 @@ RGB8/RGBA8 image in device memory (w*h*bpp bytes)
 ```
 nch = ceil(total / chunk); chunk = 61440 by default; slot = chunk + 64 (`PE_SLACK`).
 
+Batched frames: filter k images into `raw` back to back (image j at j*total), launch
+`png_deflate_coop` once with grid k*nch (block b = image b/nch, section b%nch; sections never span
+images and `back` is per image, so each image's bytes equal a single-image launch), then run
+`png_offsets` / `png_gather` per image on the meta, offs, outs and dst sub-ranges of image j (offset
+j*nch entries / j*nch*slot bytes) with a 4-word res slot each, and read all res slots with one
+download. Measured in evidence/batch_overlay.log (2520 overlay frames, byte-identical at k = 1, 8, 16).
+
 ### 3.2 Stream format (verify this first)
 * zlib header `78 01`: CM=8, CINFO=7 (32 KiB window), FLEVEL=0, FCHECK correct (0x7801 % 31 == 0).
 * Each section c is one of:

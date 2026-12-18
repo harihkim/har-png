@@ -26,6 +26,10 @@ Measured on an NVIDIA L4, encoding a 4961×7016 RGB poster (A2 at 300 dpi, 104 M
 - Output is smaller than zlib level 6 on all four test posters, both RGB and RGBA.
 - 1452 of 1452 test images decode pixel-identical with the `png` crate and with Pillow.
 - compute-sanitizer racecheck, synccheck, initcheck and memcheck are clean on the default path.
+- Video frames: `png_deflate_coop` compresses a batch of frames in one launch. On 2520 frames of
+  1920×1080 RGBA motion-graphics overlays, batches of 16 cut deflate from 2.4–3.2 to 0.7–1.6 ms per
+  frame, and har-png's GPU work to 1.3–2.6 ms per frame (≈ 380–770 frames/s), with byte-identical
+  output ([evidence/batch_overlay.log](evidence/batch_overlay.log)).
 
 ## Known weakness
 
@@ -40,6 +44,8 @@ plan to fix it.
    re-choice from a residual histogram).
 2. `png_deflate_coop`: one 128-thread block per 60 KiB section. Each block builds one dynamic
    Huffman block (or stored, if smaller), ending with a sync flush so the sections concatenate.
+   A grid of k × nch blocks compresses k filtered images stored back to back in one launch; a
+   single 1080p frame is only ~136 blocks (about a fifth of an L4), so batching frames fills the GPU.
 3. `png_offsets` and `png_gather`: section sizes become offsets, the Adler-32 checksums are
    combined, and the sections are packed back to back.
 4. The host downloads through pinned memory and writes the file.
