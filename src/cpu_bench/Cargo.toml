@@ -1,5 +1,6 @@
 [package]
 name = "gpu-png-cpu-bench"
+license = "MIT OR Apache-2.0"
 version = "0.1.0"
 edition = "2024"
 # CPU-only harness for the shared encoder core (../pngenc.rs, ../pngenc_host.rs): runs the same

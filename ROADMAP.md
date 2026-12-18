@@ -152,10 +152,10 @@ A user-facing setting would also make sense:
 
 ### Licence
 
-- Pick the project licence. Proposed: MIT OR Apache-2.0 (Rust convention; compatible with the
-  Apache-2.0 cuda-rust monorepo). Until then, no licence is granted.
-- Keep [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) for the miniz (MIT) and zlib ports, and
-  mark the ported functions in the source.
+- Done: MIT OR Apache-2.0 (`LICENSE-MIT`, `LICENSE-APACHE`, `license` in every `Cargo.toml`).
+- Done: [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) for the miniz (MIT) and zlib ports, and
+  both ported functions are marked in `src/pngenc.rs`. Keep both when the core moves into its own
+  crate, and ship the notices file in the published crates.
 
 ### Open questions for review
 

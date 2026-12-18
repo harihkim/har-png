@@ -136,6 +136,7 @@ unsafe fn pe_adler(p: *const u8, n: usize) -> u32 {
 }
 
 /// zlib's adler32_combine: checksum of A‖B from adler(A), adler(B), len(B).
+/// Altered Rust port of zlib's `adler32_combine` (zlib licence; see THIRD_PARTY_NOTICES.md).
 fn pe_adler_combine(a1: u32, a2: u32, len2: usize) -> u32 {
     const BASE: u32 = 65521;
     let rem = (len2 % BASE as usize) as u32;
@@ -170,6 +171,8 @@ impl PeBits {
 /// Length-limited Huffman code lengths (miniz's method: Moffat-Katajainen in-place
 /// minimum-redundancy lengths, then a Kraft fix-up). At least two symbols get a code
 /// so every code is complete (zlib rejects incomplete literal/length codes).
+/// Ported from miniz's `tdefl_calculate_minimum_redundancy` and
+/// `tdefl_huffman_enforce_max_code_size` (MIT; see THIRD_PARTY_NOTICES.md).
 unsafe fn pe_huff_lengths(freq: *const u32, n: usize, maxlen: u32, lens: *mut u8) {
     let mut key = [0u32; 288];
     let mut sym = [0u16; 288];
