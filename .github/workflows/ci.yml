@@ -1,0 +1,45 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  CARGO_TERM_COLOR: always
+
+jobs:
+  cpu:
+    name: CPU core (build, tests, bench smoke run)
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: src/cpu_bench
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: src/cpu_bench
+      - name: Build
+        run: cargo build --release --locked
+      - name: Tests (invariants and round trips)
+        run: cargo test --release --locked
+      - name: Bench smoke run (every output is decoded and checked)
+        run: |
+          mkdir -p "$RUNNER_TEMP/out"
+          QUICK=1 target/release/pngbench ../../evidence/ui_synthetic.png "$RUNNER_TEMP/out"
+
+  scripts:
+    name: Python verifiers compile
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m py_compile scripts/verify.py scripts/verify_corpus.py

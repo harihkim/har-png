@@ -1,5 +1,7 @@
 # har-png
 
+[![CI](https://github.com/harihkim/har-png/actions/workflows/ci.yml/badge.svg)](https://github.com/harihkim/har-png/actions/workflows/ci.yml)
+
 A PNG encoder whose whole pipeline (row filtering, filter choice, Deflate, stream layout, Adler-32)
 runs as CUDA kernels written in Rust with [cuda-oxide](https://github.com/NVIDIA/cuda-rust). The
 host only adds the zlib header and trailer, writes the PNG chunks and computes the CRC-32.
@@ -52,11 +54,12 @@ src/math_gpu/           the cuda-oxide crate the encoder lives in today (a poste
   simt/src/main.rs      device code; the PNG kernels are png_filter_rows, png_deflate_coop,
                         png_offsets, png_gather (plus legacy kernels)
   src/main.rs           host code: corpus test (run_pngtest) and the poster PNG path
-src/cpu_bench/          CPU-only crate; runs the shared core without a GPU
+src/cpu_bench/          CPU-only crate: bench (src/bin/pngbench.rs) and tests (tests/core.rs)
 scripts/                the exact runs behind evidence/, plus verifiers and VM setup
 evidence/               logs: corpus, sanitizers, A/B timings, CPU bench output
 docs/REVIEW_REPORT.md   design, invariants, known issues, open questions
 ROADMAP.md              what to do next
+CONTRIBUTING.md         how to test and send changes
 ```
 
 ## Try it without a GPU
@@ -72,7 +75,12 @@ cd src/cpu_bench && cargo build --release
 mkdir -p /tmp/out && target/release/pngbench ../../evidence/ui_synthetic.png /tmp/out
 ```
 
-The input must be an 8-bit RGB PNG. GPU build steps are in section 11 of
+The input must be an 8-bit RGB PNG. To run the tests (invariants and encode/decode round
+trips), from the same `src/cpu_bench` folder:
+
+```bash
+cargo test --release
+``` GPU build steps are in section 11 of
 [docs/REVIEW_REPORT.md](docs/REVIEW_REPORT.md).
 
 ## Licence

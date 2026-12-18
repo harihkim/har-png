@@ -144,10 +144,14 @@ A user-facing setting would also make sense:
 
 ### Tests and CI
 
-- Turn the corpus harness (`run_pngtest`) into `cargo test`, GPU tests ignored by default.
+- Done: CPU tests in `src/cpu_bench/tests/core.rs` (the section 8 invariants that can run on the
+  CPU, plus encode -> inflate -> decode round trips) and a GitHub Actions workflow that builds,
+  tests and runs the bench on every push.
+- Turn the GPU corpus harness (`run_pngtest`) into `cargo test`, ignored by default.
 - Keep `scripts/verify_corpus.py` as an external check.
-- CPU-only CI for the core (build, tests, the CPU bench on a small image); GPU CI only where a
-  runner exists.
+- Add a CPU emulation of the GPU section format (`png_deflate_coop`) so its bitstream is tested
+  in CI, then fuzz it with `cargo-fuzz`.
+- GPU CI only where a runner exists.
 - Add the mixed test set from track 1.
 
 ### Licence
